@@ -62,8 +62,8 @@ function LandingPage() {
         <FeaturedWork/>
         <TrustSection/>
         <WhyUs/>
-        <section style={{ padding:"56px 0", background:"var(--bg)", width:"100vw", left:"50%", marginLeft:"-50vw", position:"relative", boxSizing:"border-box" }}>
-          <div style={{ padding:"0 5%", display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:24 }}>
+        <section className="ec-section">
+          <div className="ec-section-grid">
             <EmailCaptureInline context="student"/>
             <EmailCaptureInline context="college"/>
             <EmailCaptureInline context="client"/>
