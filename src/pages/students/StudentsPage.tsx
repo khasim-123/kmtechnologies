@@ -9,7 +9,6 @@ const ROADMAPS = [
   { icon:"⚡", color:"#4F46E5", title:".NET Full Stack", time:"3 months", salary:"₹3.5–7 LPA", steps:["C# & OOP Mastery","ASP.NET Core 8 API","Entity Framework + SQL Server","React.js Frontend","Azure Deployment","Final Enterprise Project"] },
   { icon:"🐍", color:"#F97316", title:"Python Full Stack", time:"3 months", salary:"₹3–6 LPA", steps:["Python Fundamentals","Django REST Framework","PostgreSQL","React Frontend","Cloud Deployment","Data-Driven Project"] },
   { icon:"☕", color:"#059669", title:"Java Full Stack", time:"3 months", salary:"₹4–8 LPA", steps:["Core Java + OOP","Spring Boot API","Hibernate + MySQL","Angular Frontend","Microservices Basics","Enterprise Project"] },
-  { icon:"🔵", color:"#7C3AED", title:"DevOps Path",  time:"2 months", salary:"₹4–9 LPA", steps:["Linux & Shell","Docker & Containers","GitHub Actions CI/CD","Kubernetes Basics","Azure DevOps","Live Deployment Pipeline"] },
 ];
 
 const PLACEMENTS = [

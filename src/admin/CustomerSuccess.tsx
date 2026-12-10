@@ -47,15 +47,15 @@ export function CustomerSuccess() {
         </div>
         <div className="cs-nps-breakdown">
           <div className="cs-nps-segment" style={{ background:"#F0FDF4" }}>
-            <div style={{ color:"#059669", fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:800 }}>{promoters}</div>
+            <div style={{ color:"#059669", fontFamily:"var(--font-display)", fontSize:24, fontWeight:800 }}>{promoters}</div>
             <div style={{ fontSize:10, fontWeight:700, color:"#166534", textTransform:"uppercase" }}>Promoters (9–10)</div>
           </div>
           <div className="cs-nps-segment" style={{ background:"#FFFBEB" }}>
-            <div style={{ color:"#F97316", fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:800 }}>{passives}</div>
+            <div style={{ color:"#F97316", fontFamily:"var(--font-display)", fontSize:24, fontWeight:800 }}>{passives}</div>
             <div style={{ fontSize:10, fontWeight:700, color:"#92400E", textTransform:"uppercase" }}>Passives (7–8)</div>
           </div>
           <div className="cs-nps-segment" style={{ background:"#FEF2F2" }}>
-            <div style={{ color:"#EF4444", fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:800 }}>{detractors}</div>
+            <div style={{ color:"#EF4444", fontFamily:"var(--font-display)", fontSize:24, fontWeight:800 }}>{detractors}</div>
             <div style={{ fontSize:10, fontWeight:700, color:"#991B1B", textTransform:"uppercase" }}>Detractors (0–6)</div>
           </div>
         </div>
@@ -87,7 +87,7 @@ export function CustomerSuccess() {
               { label:"Excellent",  count:STUDENTS_AT_RISK.filter(s=>s.risk==="none").length,   color:"#4F46E5" },
             ].map(s=>(
               <div key={s.label} style={{ background:`${s.color}10`, border:`1px solid ${s.color}30`, borderRadius:10, padding:"10px 16px", display:"flex", gap:10, alignItems:"center" }}>
-                <div style={{ fontFamily:"'Fraunces',serif", fontSize:22, fontWeight:800, color:s.color }}>{s.count}</div>
+                <div style={{ fontFamily:"var(--font-display)", fontSize:22, fontWeight:800, color:s.color }}>{s.count}</div>
                 <div style={{ fontSize:12, fontWeight:700, color:s.color }}>{s.label}</div>
               </div>
             ))}

@@ -183,7 +183,7 @@ export function RevenueCenter() {
                   <h3 style={{ fontSize:15, fontWeight:800, color:"var(--primary)" }}>{u.title}</h3>
                 </div>
                 <div style={{ textAlign:"right" }}>
-                  <div style={{ fontFamily:"'Fraunces',serif", fontSize:20, fontWeight:800, color:"#059669" }}>{u.revenue}</div>
+                  <div style={{ fontFamily:"var(--font-display)", fontSize:20, fontWeight:800, color:"#059669" }}>{u.revenue}</div>
                   <div style={{ fontSize:11, color:"var(--muted)" }}>{u.opportunity}</div>
                 </div>
               </div>

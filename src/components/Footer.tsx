@@ -1,49 +1,87 @@
+import { ArrowUpRight, ArrowUp, ArrowRight, Phone, Mail, MapPin, Smartphone, GraduationCap, Building } from "lucide-react";
 import logoImage from "../assets/logo.png";
-import { scrollToSection } from "../utils";
+import { useNavigation, type Page } from "../context/Navigation";
+import { useBooking } from "./BookingModal";
+import { WA_NUMBER, PHONE_DISPLAY, PHONE_TEL } from "../data";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+
+const EMAIL = "kmtechnologies.business@outlook.com";
+
+const GROUPS: { title: string; icon: React.ReactNode; links: { label: string; page?: Page; anchor?: string }[] }[] = [
+  { title:"App Development", icon:<Smartphone size={14}/>, links:[{label:"Web applications",page:"page-services"},{label:"Android apps",page:"page-services"},{label:"iOS apps",page:"page-services"},{label:"Get an app quote",page:"page-contact"}] },
+  { title:"Students", icon:<GraduationCap size={14}/>, links:[{label:"Final year projects",page:"page-projects"},{label:"1:1 mentorship",page:"page-mentoring"},{label:"Group classes",page:"page-mentoring"},{label:"Software coaching",page:"page-mentoring"},{label:"Courses",page:"page-training"}] },
+  { title:"Company", icon:<Building size={14}/>, links:[{label:"About us",page:"page-about"},{label:"Contact",page:"page-contact"},{label:"Free consultation",page:"page-contact"}] },
+];
 
 export function Footer() {
+  const { navigate } = useNavigation();
+  const { open } = useBooking();
+  const go = (page?: Page, anchor?: string) => {
+    if (page) navigate(page);
+    if (anchor) window.setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior:"smooth" }), 80);
+  };
+
   return (
-    <footer>
-      <div className="footer-inner">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <div className="fb-logo">
-              <div className="fb-logo-box">
-                <img src={logoImage} alt="KM Technologies logo" style={{ width: 52, height: 52, objectFit: "cover", borderRadius: 50 }} />
-              </div>
-              <div>
-                <div className="fb-name">KM Technologies</div>
-                <div className="fb-tagline">Build · Train · Deliver</div>
-              </div>
-            </div>
-            <p>Building web apps, mobile apps and training developers in Hyderabad, India.</p>
+    <footer className="xfooter">
+      <div className="xfooter-bg" aria-hidden="true"><i/><i/><i/></div>
+      <div className="xfooter-line" aria-hidden="true"/>
+      <div className="xwrap">
+
+        {/* Closing call to action */}
+        <div className="xfooter-cta" data-reveal="up" data-spot>
+          <div className="xcard-spot" aria-hidden="true"/>
+          <div>
+            <span className="xfooter-kicker"><span className="xchip-dot"/>Free consultation · reply on WhatsApp</span>
+            <h2>Got an app idea or a <span className="xgrad-text">project deadline?</span></h2>
           </div>
-          <div className="footer-col">
-            <h4>Services</h4>
-            <a href="#services"  onClick={e => { e.preventDefault(); scrollToSection("#services");  }}>Web Development</a>
-            <a href="#services"  onClick={e => { e.preventDefault(); scrollToSection("#services");  }}>Mobile Apps</a>
-            <a href="#training"  onClick={e => { e.preventDefault(); scrollToSection("#training");  }}>Training</a>
-            <a href="#college"   onClick={e => { e.preventDefault(); scrollToSection("#college");   }}>College Workshops</a>
-          </div>
-          <div className="footer-col">
-            <h4>Training</h4>
-            <a href="#training" onClick={e => { e.preventDefault(); scrollToSection("#training"); }}>.NET Full Stack</a>
-            <a href="#training" onClick={e => { e.preventDefault(); scrollToSection("#training"); }}>Python Full Stack</a>
-            <a href="#training" onClick={e => { e.preventDefault(); scrollToSection("#training"); }}>Java Full Stack</a>
-            <a href="#training" onClick={e => { e.preventDefault(); scrollToSection("#training"); }}>Go Programming</a>
-          </div>
-          <div className="footer-col">
-            <h4>Contact</h4>
-            <a href="tel:+919346819082">+91 9346819082</a>
-            <a href="mailto:kmtechnologies.business@outlook.com">kmtechnologies.business@outlook.com</a>
-            <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)" }}>Hyderabad, Telangana</span>
+          <div className="xfooter-cta-actions">
+            <button className="xbtn xbtn-primary xbtn-lg" data-magnetic onClick={() => open("meeting")}>Book a Free Call<ArrowRight size={17}/></button>
+            <a className="xbtn xbtn-lg xfooter-wa" data-magnetic href={`https://wa.me/${WA_NUMBER}?text=Hi, I'd like to know more about KM Technologies`} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon size={17}/>WhatsApp Us
+            </a>
           </div>
         </div>
-        <div className="footer-bottom">
-          <div className="footer-copy">© 2026 KM Technologies, Hyderabad. All rights reserved.</div>
-          <div className="footer-bottom-links">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
+
+        <div className="xfooter-top">
+          <div className="xfooter-brand" data-reveal="up">
+            <div className="xfooter-logo">
+              <img src={logoImage} alt="KM Technologies logo"/>
+              <div><b>KM Technologies</b><span>Build · Mentor · Deliver</span></div>
+            </div>
+            <p>Web and mobile apps for businesses — plus final year project support, 1:1 mentoring and group classes for students.</p>
+            <div className="xfooter-contact">
+              <a href={`tel:${PHONE_TEL}`} data-magnetic><span className="xfooter-ico"><Phone size={15}/></span><span><small>Call</small>{PHONE_DISPLAY}</span></a>
+              <a href={`mailto:${EMAIL}`} data-magnetic><span className="xfooter-ico"><Mail size={15}/></span><span><small>Email</small>{EMAIL}</span></a>
+              <div><span className="xfooter-ico"><MapPin size={15}/></span><span><small>Based in</small>Hyderabad, Telangana</span></div>
+            </div>
+          </div>
+
+          <nav className="xfooter-cols" aria-label="Footer" data-stagger>
+            {GROUPS.map(group => (
+              <div className="xfooter-col" key={group.title} data-reveal="up">
+                <h4><span>{group.icon}</span>{group.title}</h4>
+                {group.links.map(link => (
+                  <button key={link.label} onClick={() => go(link.page, link.anchor)}>
+                    <i aria-hidden="true"/>{link.label}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="xfooter-word" data-reveal="chars" data-scroll aria-hidden="true">
+          {"Build · Mentor · Deliver".split("").map((ch, i) => <span key={i} className="xchar" style={{ "--ci": i } as React.CSSProperties}>{ch === " " ? " " : ch}</span>)}
+        </div>
+
+        <div className="xfooter-bottom">
+          <span>© {new Date().getFullYear()} KM Technologies. Made with care in Hyderabad.</span>
+          <div>
+            <span>Privacy Policy</span><span>Terms of Service</span>
+            <a href="https://www.linkedin.com/in/khasim-meeravali-dudekula" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13}/></a>
+            <button className="xfooter-up" onClick={() => window.scrollTo({ top:0, behavior:"smooth" })} aria-label="Back to top">
+              Back to top<span><ArrowUp size={14}/></span>
+            </button>
           </div>
         </div>
       </div>

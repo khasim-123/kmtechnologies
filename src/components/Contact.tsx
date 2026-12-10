@@ -1,132 +1,182 @@
 import { useState, useEffect, useRef } from "react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { WA_NUMBER } from "../data";
+import { WA_NUMBER, PHONE_DISPLAY, PHONE_TEL } from "../data";
 import { PHONE_RE, normalisePhone } from "../utils";
 import { useToast } from "./Toast";
+import { SplitWords } from "./fx/SplitWords";
+import { Mail, MapPin, Phone, Globe, Smartphone, GraduationCap, UserRound, Users, Presentation, MoreHorizontal, ArrowUpRight, Check, ShieldCheck, Sparkles, Clock3 } from "lucide-react";
 
-const CONTACT_ITEMS: { icon: string; label: string; val: string; copyVal?: string; href: string | null }[] = [
-  { icon:"📞", label:"Phone / WhatsApp", val:"+91 9346819082",                      copyVal:"+919346819082",                          href:"tel:+919346819082"                                     },
-  { icon:"📧", label:"Email",            val:"kmtechnologies.business@outlook.com", copyVal:"kmtechnologies.business@outlook.com",    href:"mailto:kmtechnologies.business@outlook.com"            },
-  { icon:"📍", label:"Location",         val:"Hyderabad, Telangana — 500032",       href:null                                                                                                       },
-  { icon:"🔗", label:"LinkedIn",         val:"Khasim Meeravali Dudekula",           href:"https://www.linkedin.com/in/khasim-meeravali-dudekula" },
+const EMAIL = "kmtechnologies.business@outlook.com";
+
+const CHANNELS = [
+  { icon: <Phone size={18}/>, label: "Call us", val: PHONE_DISPLAY, href: `tel:${PHONE_TEL}`, tone: "blue" },
+  { icon: <WhatsAppIcon size={18}/>, label: "WhatsApp", val: "Chat with us", href: `https://wa.me/${WA_NUMBER}?text=Hi, I'd like to know more about KM Technologies`, tone: "green", external: true },
+  { icon: <Mail size={18}/>, label: "Email", val: EMAIL, href: `mailto:${EMAIL}`, tone: "violet" },
 ];
 
-export function Contact() {
-  const [form, setForm] = useState({ name:"", phone:"", email:"", type:"business", msg:"" });
-  const [errors, setErrors] = useState({ name:"", phone:"" });
+const SERVICES = [
+  { icon: <Globe size={15}/>, label: "Web app development" },
+  { icon: <Smartphone size={15}/>, label: "Android / iOS app development" },
+  { icon: <GraduationCap size={15}/>, label: "Final year project support" },
+  { icon: <UserRound size={15}/>, label: "1:1 mentorship" },
+  { icon: <Users size={15}/>, label: "Group classes" },
+  { icon: <Presentation size={15}/>, label: "Software coaching" },
+  { icon: <MoreHorizontal size={15}/>, label: "Other" },
+];
+const SHORT: Record<string, string> = { "Web app development": "Web app", "Android / iOS app development": "Android / iOS app", "Final year project support": "Final year project" };
+const APP_SERVICES = ["Web app development", "Android / iOS app development"];
+
+type Errors = Record<"name" | "phone" | "email" | "service" | "msg", string>;
+const emptyErrors: Errors = { name: "", phone: "", email: "", service: "", msg: "" };
+const emptyForm = { name: "", phone: "", email: "", company: "", service: "", budget: "", msg: "" };
+
+export function Contact({ heading = true }: { heading?: boolean }) {
+  const [form, setForm] = useState(emptyForm);
+  const [errors, setErrors] = useState<Errors>(emptyErrors);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const toast = useToast();
-
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
-  const copyText = async (text: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      setTimeout(() => setCopied(null), 2000);
-    } catch { /* clipboard not available */ }
+  const set = (key: keyof typeof form, value: string) => {
+    setForm(f => ({ ...f, [key]: value }));
+    if (key in errors && errors[key as keyof Errors]) setErrors(e => ({ ...e, [key]: "" }));
   };
+  const update = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => set(key, e.target.value);
 
   const submit = () => {
-    const next = { name:"", phone:"" };
+    const next = { ...emptyErrors }; const digits = normalisePhone(form.phone);
     if (!form.name.trim()) next.name = "Please enter your name.";
-    const digits = normalisePhone(form.phone);
-    if (!digits) next.phone = "Please enter your phone number.";
-    else if (!PHONE_RE.test(digits)) next.phone = "Enter a valid 10-digit Indian mobile number.";
-    if (next.name || next.phone) { setErrors(next); return; }
-
-    setErrors({ name:"", phone:"" });
-    setSubmitting(true);
-
-    const text = ["Hi,","",`Name: ${encodeURIComponent(form.name)}`,`Phone: ${encodeURIComponent(form.phone)}`,`Email: ${encodeURIComponent(form.email)}`,`Type: ${encodeURIComponent(form.type)}`,`Message: ${encodeURIComponent(form.msg)}`].join("%0A");
-    window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
-
-    setSent(true);
-    toast("Message sent! We'll reply within 24 hours.");
-    setForm({ name:"", phone:"", email:"", type:"business", msg:"" });
-    if (timerRef.current) clearTimeout(timerRef.current);
+    if (!form.email.trim()) next.email = "Please enter your email address."; else if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = "Enter a valid email address.";
+    if (!digits) next.phone = "Please enter your phone number."; else if (!PHONE_RE.test(digits)) next.phone = "Enter a valid 10-digit Indian mobile number.";
+    if (!form.service) next.service = "Please choose what you need help with.";
+    if (!form.msg.trim()) next.msg = "Please tell us a little about your requirement.";
+    if (Object.values(next).some(Boolean)) { setErrors(next); return; }
+    setErrors(emptyErrors); setSubmitting(true);
+    const lines = ["Hi,", "", `Name: ${form.name}`, `Phone: ${form.phone}`, `Email: ${form.email}`, `Company / College: ${form.company || "Not specified"}`, `Service: ${form.service}`, `Budget: ${form.budget || "Not specified"}`, `Message: ${form.msg}`];
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    setSent(true); toast("Your request is ready to send on WhatsApp."); setForm(emptyForm);
     timerRef.current = setTimeout(() => { setSent(false); setSubmitting(false); }, 6000);
   };
 
+  const isApp = APP_SERVICES.includes(form.service);
+
   return (
-    <section id="contact">
-      <div className="sec-inner">
-        <div className="sec-head fade-in">
-          <div className="sec-label">Get in touch</div>
-          <h2 className="sec-title">Let's build something together</h2>
-          <p className="sec-sub">Whether you need a web app, mobile app, training or a college workshop — reach out and we'll get back to you within 24 hours.</p>
-        </div>
-        <div className="contact-grid">
-          <div className="fade-in">
-            <h3 style={{ fontSize:22, fontWeight:700, color:"var(--primary)", marginBottom:12 }}>Talk to us directly</h3>
-            <p style={{ fontSize:14, color:"var(--muted)", lineHeight:1.8, marginBottom:26 }}>Based in Hyderabad. Working with clients and students across India. Reach out anytime by WhatsApp or email for fast support and project guidance.</p>
-            <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
-              {CONTACT_ITEMS.map(({ icon, label, val, copyVal, href }) => (
-                <div key={label} style={{ display:"flex", alignItems:"center", gap:13 }}>
-                  <div className="ci-icon" aria-hidden="true">{icon}</div>
-                  <div style={{ flex:1 }}>
-                    <div className="ci-label">{label}</div>
-                    {href
-                      ? <a href={href} className="ci-value" target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined}>{val}</a>
-                      : <div className="ci-value">{val}</div>
-                    }
-                  </div>
-                  {copyVal && (
-                    <button className={`copy-btn${copied === label ? " copied" : ""}`} onClick={() => copyText(copyVal, label)} aria-label={`Copy ${label}`}>
-                      {copied === label ? "✓" : "⎘"}
-                    </button>
-                  )}
-                </div>
+    <section id="contact" className={`xsec xcontact${heading ? "" : " xcontact-bare"}`} aria-labelledby="contact-title">
+      <div className="xcontact-bg" aria-hidden="true"><i/><i/><i/></div>
+      <div className="xwrap">
+        {heading && <header className="xhead xhead-center">
+          <span className="xeyebrow" data-reveal>Let's talk</span>
+          <SplitWords id="contact-title" className="xtitle" parts={["Tell us what you need.", { br: true }, { text: "We'll take it from there.", className: "xgrad-text" }]}/>
+          <p className="xlead" data-reveal style={{ "--rd": ".2s" } as React.CSSProperties}>
+            A free consultation for your app, your final year project or your learning plan — honest advice and a clear next step, no commitment.
+          </p>
+        </header>}
+
+        <div className="xcontact-grid">
+          {/* Direct channels */}
+          <aside className="xcontact-card" data-reveal="up" data-spot>
+            <div className="xcard-spot" aria-hidden="true"/>
+            <div className="xcontact-card-grid" aria-hidden="true"/>
+            <div className="xcontact-orbit" aria-hidden="true"><span/><span/></div>
+            <span className="xcontact-badge"><span className="xchip-dot"/>Talk to a real developer</span>
+            <h3>Prefer a quick chat?</h3>
+            <p>Call, WhatsApp or email us directly — whichever is easiest for you.</p>
+
+            <div className="xchannels">
+              {CHANNELS.map(c => (
+                <a key={c.label} href={c.href} className={`xchannel xchannel-${c.tone}`} data-magnetic
+                   {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                  <span className="xchannel-ico">{c.icon}</span>
+                  <span className="xchannel-text"><small>{c.label}</small><b>{c.val}</b></span>
+                  <ArrowUpRight size={16} className="xchannel-arrow"/>
+                </a>
               ))}
             </div>
-            <div style={{ marginTop:24 }}>
-              <a href={`https://wa.me/${WA_NUMBER}?text=Hi, I need help with a project`} target="_blank" rel="noopener noreferrer" className="btn-wa">
-                <WhatsAppIcon size={18} /> Chat on WhatsApp
-              </a>
+
+            <ul className="xcontact-perks">
+              <li><Sparkles size={14}/>Free first consultation</li>
+              <li><ShieldCheck size={14}/>Your details stay private</li>
+              <li><Clock3 size={14}/>Clear quote, no hidden costs</li>
+            </ul>
+            <div className="xcontact-loc"><MapPin size={14}/>Hyderabad, Telangana · working with clients everywhere</div>
+          </aside>
+
+          {/* Form */}
+          <form className={`xform ${sent ? "is-sent" : ""}`} data-reveal="up" style={{ "--rd": ".12s" } as React.CSSProperties}
+                onSubmit={e => { e.preventDefault(); submit(); }} noValidate>
+            <div className="xform-head">
+              <h3>Send us your requirement</h3>
+              <span>Takes under a minute</span>
             </div>
-          </div>
-          <div className="fade-in">
-            <div className="contact-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="c-name">Your Name</label>
-                  <input id="c-name" name="name" type="text" value={form.name} onChange={e => setForm({...form,name:e.target.value})} placeholder="Enter your name" aria-describedby={errors.name?"c-name-err":undefined} />
-                  {errors.name && <div id="c-name-err" className="form-error" role="alert">{errors.name}</div>}
-                </div>
-                <div className="form-group">
-                  <label htmlFor="c-phone">Phone / WhatsApp</label>
-                  <input id="c-phone" name="phone" type="tel" value={form.phone} onChange={e => setForm({...form,phone:e.target.value})} placeholder="98765 43210 or +91…" aria-describedby={errors.phone?"c-phone-err":undefined} />
-                  {errors.phone && <div id="c-phone-err" className="form-error" role="alert">{errors.phone}</div>}
-                </div>
+
+            <fieldset className="xform-services" aria-describedby={errors.service ? "c-service-err" : undefined}>
+              <legend>What do you need help with?</legend>
+              <div className="xform-chips">
+                {SERVICES.map(s => (
+                  <label key={s.label} className={`xform-chip ${form.service === s.label ? "is-on" : ""}`}>
+                    <input type="radio" name="service" value={s.label} checked={form.service === s.label} onChange={update("service")}/>
+                    {s.icon}<span>{SHORT[s.label] ?? s.label}</span>
+                  </label>
+                ))}
               </div>
-              <div className="form-group">
-                <label htmlFor="c-email">Email</label>
-                <input id="c-email" name="email" type="email" value={form.email} onChange={e => setForm({...form,email:e.target.value})} placeholder="your@email.com" />
-              </div>
-              <div className="form-group">
-                <label htmlFor="c-type">I am a</label>
-                <select id="c-type" name="type" value={form.type} onChange={e => setForm({...form,type:e.target.value})}>
-                  <option value="business">Business / Startup — need a web or mobile app</option>
-                  <option value="student">Student — looking for training</option>
-                  <option value="college">College — looking for workshops</option>
-                  <option value="other">Other</option>
+              {errors.service && <div className="xform-err" id="c-service-err" role="alert">{errors.service}</div>}
+            </fieldset>
+
+            <div className="xform-row">
+              <Field id="c-name" label="Your name" error={errors.name}>
+                <input id="c-name" value={form.name} onChange={update("name")} placeholder=" " autoComplete="name"/>
+              </Field>
+              <Field id="c-phone" label="Phone number" error={errors.phone}>
+                <input id="c-phone" type="tel" value={form.phone} onChange={update("phone")} placeholder=" " autoComplete="tel"/>
+              </Field>
+            </div>
+            <div className="xform-row">
+              <Field id="c-email" label="Email address" error={errors.email}>
+                <input id="c-email" type="email" value={form.email} onChange={update("email")} placeholder=" " autoComplete="email"/>
+              </Field>
+              <Field id="c-company" label="Company or college (optional)">
+                <input id="c-company" value={form.company} onChange={update("company")} placeholder=" " autoComplete="organization"/>
+              </Field>
+            </div>
+            {isApp && (
+              <Field id="c-budget" label="Budget (optional)" select>
+                <select id="c-budget" value={form.budget} onChange={update("budget")}>
+                  <option value="">Not sure yet</option><option>Under ₹50,000</option><option>₹50,000–₹2 lakh</option>
+                  <option>₹2–₹5 lakh</option><option>Above ₹5 lakh</option>
                 </select>
-              </div>
-              <div className="form-group">
-                <label htmlFor="c-msg">Tell us what you need</label>
-                <textarea id="c-msg" name="message" value={form.msg} onChange={e => setForm({...form,msg:e.target.value})} placeholder="Describe your requirement briefly..." />
-              </div>
-              <button className="form-submit" onClick={submit} disabled={submitting}>
-                {submitting ? "Opening WhatsApp…" : "Send Message ↗"}
-              </button>
-              {sent && <div className="form-success" role="status">✓ Thank you! We will contact you within 24 hours.</div>}
+              </Field>
+            )}
+            <Field id="c-msg" label="Tell us briefly what you need" error={errors.msg}>
+              <textarea id="c-msg" value={form.msg} onChange={update("msg")} placeholder=" " rows={4}/>
+            </Field>
+
+            <button className="xbtn xbtn-primary xbtn-lg xform-submit" type="submit" disabled={submitting} data-magnetic>
+              <WhatsAppIcon size={18}/><span>{submitting ? "Opening WhatsApp…" : "Send on WhatsApp"}</span>
+            </button>
+            <p className="xform-note">Opens WhatsApp with your details filled in — just press send.</p>
+
+            <div className="xform-done" role="status" aria-live="polite">
+              {sent && <>
+                <span className="xform-done-ico"><Check size={30} strokeWidth={3}/></span>
+                <b>Almost done!</b>
+                <span>Press send in WhatsApp and we'll get back to you soon.</span>
+              </>}
             </div>
-          </div>
+          </form>
         </div>
       </div>
     </section>
+  );
+}
+
+function Field({ id, label, error, select, children }: { id: string; label: string; error?: string; select?: boolean; children: React.ReactNode }) {
+  return (
+    <div className={`xfield ${select ? "xfield-select" : ""} ${error ? "has-error" : ""}`}>
+      {children}
+      <label htmlFor={id}>{label}</label>
+      {error && <div className="xform-err" role="alert">{error}</div>}
+    </div>
   );
 }

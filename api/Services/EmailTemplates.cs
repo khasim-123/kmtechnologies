@@ -34,10 +34,10 @@ public static class EmailTemplates
               <li>Feel free to reply to this email with any questions</li>
             </ul>
 
-            <a href='https://wa.me/919346819082?text=Hi, I just booked a {typeLabel} for {interest}' class='btn'>Chat on WhatsApp →</a>
+            <a href='https://wa.me/917815855787?text=Hi, I just booked a {typeLabel} for {interest}' class='btn'>Chat on WhatsApp →</a>
 
             <hr class='divider'/>
-            <p style='font-size:13px;color:#94A3B8;'>Questions? Reply to this email or WhatsApp us at +91 93468 19082. We respond within 1 hour.</p>
+            <p style='font-size:13px;color:#94A3B8;'>Questions? Reply to this email or WhatsApp us at +91 78158 55787. We respond within 1 hour.</p>
             """;
     }
 
@@ -94,7 +94,7 @@ public static class EmailTemplates
               <li><strong>Software Development</strong> — Web apps, mobile apps, enterprise systems</li>
             </ul>
 
-            <a href='https://wa.me/919346819082?text=Hi, I just downloaded the resource from KM Technologies' class='btn' style='background:linear-gradient(135deg,#25D366,#1ebe5a);'>Book a Free Demo →</a>
+            <a href='https://wa.me/917815855787?text=Hi, I just downloaded the resource from KM Technologies' class='btn' style='background:linear-gradient(135deg,#25D366,#1ebe5a);'>Book a Free Demo →</a>
 
             <p style='font-size:12px;color:#94A3B8;margin-top:20px;'>You signed up for this email because you requested a free resource from kmtechnologies.in.</p>
             """;
@@ -122,7 +122,7 @@ public static class EmailTemplates
 
             <hr class='divider'/>
             <p>Your trainer, <strong>Khasim Meeravali</strong>, is available on WhatsApp for any questions.</p>
-            <a href='https://wa.me/919346819082?text=Hi Khasim, I just created my KM Technologies account!' class='btn' style='background:linear-gradient(135deg,#25D366,#1ebe5a);'>Message Your Trainer →</a>
+            <a href='https://wa.me/917815855787?text=Hi Khasim, I just created my KM Technologies account!' class='btn' style='background:linear-gradient(135deg,#25D366,#1ebe5a);'>Message Your Trainer →</a>
             """;
     }
 
@@ -145,7 +145,7 @@ public static class EmailTemplates
 
             <hr class='divider'/>
             <p>🎁 <strong>Earn ₹500</strong> for every friend you refer to KM Technologies. Share your referral link from the Student Portal.</p>
-            <p style='font-size:13px;color:#94A3B8;'>What's next? <a href='https://wa.me/919346819082' style='color:#1A3C6E;'>Chat with us</a> for job referrals and placement support.</p>
+            <p style='font-size:13px;color:#94A3B8;'>What's next? <a href='https://wa.me/917815855787' style='color:#1A3C6E;'>Chat with us</a> for job referrals and placement support.</p>
             """;
     }
 

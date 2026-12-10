@@ -1,78 +1,85 @@
-import { Star, Quote } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { SplitWords } from "../../components/fx/SplitWords";
+import { CountUp } from "../../components/fx/CountUp";
 
 const STATS = [
-  { num:"500+", label:"Students Placed", sub:"Across top IT companies" },
-  { num:"₹3–8 LPA", label:"Avg. Starting Package", sub:"After completing training" },
-  { num:"20+", label:"College Partners", sub:"Engineering colleges served" },
-  { num:"7", label:"Live Enterprise Projects", sub:"Legal, HR, Agri, Retail & more" },
-  { num:"10+", label:"Years Experience", sub:"Combined developer expertise" },
-  { num:"4.9★", label:"Student Rating", sub:"From 200+ verified reviews" },
+  { value:500, suffix:"+", label:"Students Placed", sub:"Across top IT companies" },
+  { value:10, suffix:"+", label:"Years Experience", sub:"Senior developers & mentors" },
+  { value:7, label:"Live Client Apps", sub:"Web & mobile, in production" },
+  { text:"4.9★", label:"Student Rating", sub:"From 200+ verified reviews" },
 ];
-
 const TESTIMONIALS = [
-  {
-    quote:"KM Technologies' .NET training was the turning point in my career. I went from a non-IT background to a software developer at TCS in 4 months. The trainer explained complex concepts with real enterprise examples.",
-    name:"Sai Priya Reddy", role:"Software Developer · TCS", course:".NET Full Stack", rating:5,
-  },
-  {
-    quote:"We partnered with KM Technologies for our campus placement training. The results were outstanding — our placement rate jumped from 45% to 71% in one academic year. Highly professional team.",
-    name:"Dr. K. Suresh", role:"Placement Officer · JNTU Hyderabad", course:"College Partnership", rating:5,
-  },
-  {
-    quote:"We needed a complete legal document management system. KM Technologies delivered it on time, with excellent code quality and on-time Azure deployment. The post-delivery support was exceptional.",
-    name:"Ramesh Advocate", role:"Senior Partner · AdvocateFirm LLP", course:"COMS Legal System", rating:5,
-  },
-  {
-    quote:"I took the Java Full Stack course after working for 2 years in a non-tech role. Within 3 months of completing, I got placed at Wipro with a 40% salary hike. The project we built in class was exactly like real enterprise work.",
-    name:"Kiran Bhaskar", role:"Java Developer · Wipro", course:"Java Full Stack", rating:5,
-  },
+  { quote:"KM Technologies' .NET training was the turning point in my career. I went from a non-IT background to a software developer at TCS in 4 months. The trainer explained complex concepts with real enterprise examples.", name:"Sai Priya Reddy", role:"Software Developer · TCS", course:".NET Full Stack", rating:5 },
+  { quote:"We needed a complete legal document management system. KM Technologies delivered it on time, with excellent code quality and on-time Azure deployment. The post-delivery support was exceptional.", name:"Ramesh Advocate", role:"Senior Partner · AdvocateFirm LLP", course:"COMS Legal System", rating:5 },
+  { quote:"I took the Java Full Stack course after working for 2 years in a non-tech role. Within 3 months of completing, I got placed at Wipro with a 40% salary hike. The project we built in class was exactly like real enterprise work.", name:"Kiran Bhaskar", role:"Java Developer · Wipro", course:"Java Full Stack", rating:5 },
 ];
 
 export function TrustSection() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive(i => (i + 1) % TESTIMONIALS.length), 7000);
+    return () => window.clearInterval(id);
+  }, [paused]);
+  const move = (d: number) => setActive(i => (i + d + TESTIMONIALS.length) % TESTIMONIALS.length);
+  const n = TESTIMONIALS.length;
+
   return (
-    <section className="trust2-section">
-      {/* Stats grid */}
-      <div className="trust2-inner">
-        <div className="trust2-head">
-          <div className="trust2-eyebrow">Results That Speak</div>
-          <h2 className="trust2-title">Numbers that matter to our students, colleges, and clients.</h2>
-        </div>
-        <div className="trust2-stats">
+    <section className="xsec xsec-tint" aria-labelledby="trust-title">
+      <div className="xsec-aurora xsec-aurora-alt" aria-hidden="true"/>
+      <div className="xwrap">
+        <header className="xhead xhead-center">
+          <span className="xeyebrow" data-reveal>Results that speak</span>
+          <SplitWords id="trust-title" className="xtitle" parts={["Results that", { text: "speak for themselves.", className: "xgrad-text" }]}/>
+        </header>
+
+        <div className="xstats" data-stagger>
           {STATS.map(s => (
-            <div key={s.label} className="trust2-stat-card">
-              <div className="trust2-stat-num">{s.num}</div>
-              <div className="trust2-stat-label">{s.label}</div>
-              <div className="trust2-stat-sub">{s.sub}</div>
+            <div key={s.label} className="xstat" data-spot data-reveal="up">
+              <div className="xcard-spot" aria-hidden="true"/>
+              <div className="xstat-num">{typeof s.value === "number" ? <CountUp value={s.value} suffix={s.suffix}/> : s.text}</div>
+              <div className="xstat-label">{s.label}</div>
+              <div className="xstat-sub">{s.sub}</div>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Testimonials */}
-      <div className="trust2-testimonials">
-        <div className="trust2-inner">
-          <div className="trust2-head" style={{ textAlign:"center" }}>
-            <div className="trust2-eyebrow" style={{ textAlign:"center" }}>What People Say</div>
-            <h2 className="trust2-title" style={{ maxWidth:560, margin:"0 auto 12px" }}>Trusted by students, colleges & businesses.</h2>
+        <div className="xtesti" data-reveal="up" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+          <div className="xtesti-head">
+            <span className="xeyebrow">What people say</span>
+            <h3 className="xtesti-title">Trusted by students &amp; businesses.</h3>
+            <div className="xtesti-controls">
+              <button className="xround" onClick={() => move(-1)} aria-label="Previous testimonial"><ChevronLeft size={18}/></button>
+              <span className="xtesti-count"><b>{String(active + 1).padStart(2, "0")}</b> / {String(n).padStart(2, "0")}</span>
+              <button className="xround" onClick={() => move(1)} aria-label="Next testimonial"><ChevronRight size={18}/></button>
+            </div>
+            <div className="xtesti-dots">
+              {TESTIMONIALS.map((t, i) => (
+                <button key={t.name} className={i === active ? "is-active" : ""} onClick={() => setActive(i)} aria-label={`Show testimonial ${i + 1}`}>
+                  {i === active && !paused && <span key={active} className="xtesti-timer"/>}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="trust2-t-grid">
-            {TESTIMONIALS.map(t => (
-              <div key={t.name} className="trust2-t-card">
-                <Quote size={20} className="trust2-quote-icon"/>
-                <div className="trust2-t-stars">
-                  {[...Array(t.rating)].map((_,i) => <Star key={i} size={12} fill="#F97316" color="#F97316"/>)}
-                </div>
-                <p className="trust2-t-text">"{t.quote}"</p>
-                <div className="trust2-t-author">
-                  <div className="trust2-t-avatar">{t.name.charAt(0)}</div>
-                  <div>
-                    <div className="trust2-t-name">{t.name}</div>
-                    <div className="trust2-t-role">{t.role}</div>
-                    <div className="trust2-t-course">{t.course}</div>
+
+          <div className="xdeck" aria-live="polite">
+            {TESTIMONIALS.map((t, i) => {
+              const offset = (i - active + n) % n;
+              return (
+                <article key={t.name} className="xdeck-card" data-pos={offset} aria-hidden={offset !== 0}>
+                  <Quote size={28} className="xdeck-quote"/>
+                  <div className="xdeck-stars">{Array.from({ length: t.rating }, (_, k) => <Star key={k} size={14} fill="currentColor"/>)}</div>
+                  <p className="xdeck-text">“{t.quote}”</p>
+                  <div className="xdeck-author">
+                    <span className="xavatar">{t.name.charAt(0)}</span>
+                    <span><b>{t.name}</b><small>{t.role}</small></span>
+                    <span className="xdeck-course">{t.course}</span>
                   </div>
-                </div>
-              </div>
-            ))}
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>

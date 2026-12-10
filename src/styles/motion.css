@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Motion layer — intro, page curtain, cursor, scroll-linked effects.
+   Scroll-linked rules only apply under html.x-motion (set by useScrollMotion,
+   which never runs for prefers-reduced-motion).
+   ========================================================================== */
+
+/* ── Intro loader ─────────────────────────────────────────────────────── */
+.xintro { position: fixed; inset: 0; z-index: 10000; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 90% at 85% 10%, #1E5CA8 0%, #0E2A52 45%, #0B1A2E 100%);
+  clip-path: ellipse(160% 140% at 50% 0%); transition: clip-path 1s cubic-bezier(.77, 0, .18, 1), transform 1s cubic-bezier(.77, 0, .18, 1); }
+.xintro.is-exit { clip-path: ellipse(160% 0% at 50% 0%); transform: translateY(-6%); pointer-events: none; }
+.xintro::before { content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 64px 64px; mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent); }
+.xintro-inner { position: relative; height: 100%; box-sizing: border-box; padding: clamp(24px, 5vw, 56px); display: grid; grid-template-rows: auto 1fr auto; }
+.xintro.is-exit .xintro-inner { opacity: 0; transform: translateY(-40px); transition: opacity .45s ease, transform .8s cubic-bezier(.77, 0, .18, 1); }
+.xintro-brand { display: flex; align-items: center; gap: 12px; font: 700 15px var(--font-display); letter-spacing: -.01em; animation: x-intro-up .8s var(--ease-out) both; }
+.xintro-brand img { width: 38px; height: 38px; object-fit: contain; border-radius: 10px; background: #fff; padding: 4px; }
+.xintro-word { align-self: center; overflow: hidden; font: 800 clamp(44px, 9vw, 132px)/1.05 var(--font-display); letter-spacing: -.045em; padding-bottom: .08em; }
+.xintro-word span { display: inline-block; background: linear-gradient(100deg, #fff 30%, #8FD3FF 70%, #B9B3FF); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: x-intro-word .55s cubic-bezier(.2, .8, .2, 1) both; }
+.xintro-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.xintro-tag { font: 600 12px var(--font-body); letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+.xintro-count { font: 800 clamp(48px, 8vw, 110px)/.85 var(--font-display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.xintro-count small { font-size: .35em; margin-left: 4px; opacity: .6; }
+.xintro-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .1); }
+.xintro-bar i { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #2EB0F5, #6B61FF); animation: x-intro-bar 1.5s cubic-bezier(.33, 0, .2, 1) both; }
+@keyframes x-intro-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes x-intro-word { from { transform: translateY(105%) skewY(6deg); opacity: 0; } }
+@keyframes x-intro-bar { from { transform: scaleX(0); } }
+
+/* Hold the hero entrance until the curtain opens. */
+.x-intro .xhero *, .x-intro .xhero { animation-play-state: paused !important; }
+.x-intro body { overflow: hidden; }
+
+/* ── Page change curtain ──────────────────────────────────────────────── */
+.xcurtain { position: fixed; inset: 0; z-index: 9990; pointer-events: none; }
+.xcurtain > div { position: absolute; inset: 0; transform-origin: 50% 0; }
+.xcurtain-a { background: linear-gradient(135deg, #2E8FE6, #6B61FF); animation: x-curtain .85s cubic-bezier(.77, 0, .18, 1) both; }
+.xcurtain-b { display: grid; place-items: center; background: radial-gradient(120% 90% at 85% 10%, #1E5CA8, #0B1A2E 70%); animation: x-curtain .85s cubic-bezier(.77, 0, .18, 1) .08s both;
+  border-radius: 0 0 50% 50% / 0 0 0 0; }
+.xcurtain-b span { font: 800 clamp(34px, 6vw, 80px)/1 var(--font-display); letter-spacing: -.04em; color: #fff; animation: x-curtain-label .85s var(--ease-out) both; }
+@keyframes x-curtain {
+  0% { clip-path: inset(0 0 0 0 round 0); }
+  35% { clip-path: inset(0 0 0 0 round 0); }
+  100% { clip-path: inset(0 0 100% 0 round 0 0 50% 50%); }
+}
+@keyframes x-curtain-label { 0% { opacity: 0; transform: translateY(30px); } 30% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px); } }
+
+/* ── Cursor ───────────────────────────────────────────────────────────── */
+.xcur-dot, .xcur-ring { position: fixed; top: 0; left: 0; z-index: 10001; pointer-events: none; opacity: 0; will-change: transform; }
+.xcur-dot.is-on, .xcur-ring.is-on { opacity: 1; }
+.xcur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--x-blue-2); transition: opacity .3s, width .3s, height .3s; }
+.xcur-dot.is-text { opacity: 0 !important; }
+.xcur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+.xcur-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(46, 143, 230, .55);
+  transition: transform .45s var(--ease-out), background-color .35s, border-color .35s, opacity .3s; }
+.xcur-ring.is-link::before { transform: scale(1.65); background: rgba(46, 143, 230, .1); border-color: rgba(46, 143, 230, .25); }
+.xcur-ring.is-card::before { transform: scale(2.4); background: rgba(107, 97, 255, .05); border-color: rgba(107, 97, 255, .3); border-style: dashed; animation: x-cur-spin 8s linear infinite; }
+.xcur-ring.is-text::before { opacity: 0; }
+.xcur-ring.is-down::before { transform: scale(.7); background: rgba(46, 143, 230, .18); }
+@keyframes x-cur-spin { to { rotate: 360deg; } }
+
+/* ── Hero scroll-out ──────────────────────────────────────────────────── */
+.x-motion .xhero-copy { translate: 0 calc(var(--hp, 0) * -60px); opacity: calc(1 - var(--hp, 0) * .55); }
+.x-motion .xhero-stage { translate: 0 calc(var(--hp, 0) * 120px); scale: calc(1 - var(--hp, 0) * .1); opacity: calc(1 - var(--hp, 0) * .5); }
+.x-motion .xmarquee li { display: inline-block; transform: skewX(calc(var(--x-vel, 0) * -12deg)); transition: transform .2s linear; }
+
+/* ── Scroll band (oversized moving type) ──────────────────────────────── */
+.xband { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px) 0; display: grid; gap: 6px; background: #fff; }
+.xband::before, .xband::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12vw; z-index: 2; pointer-events: none; }
+.xband::before { left: 0; background: linear-gradient(90deg, #fff, transparent); }
+.xband::after { right: 0; background: linear-gradient(-90deg, #fff, transparent); }
+.xband-row { display: flex; width: max-content; margin-left: -30vw; will-change: transform;
+  transform: translate3d(calc((var(--p, .5) - .5) * var(--dir) * 46vw), 0, 0) skewX(calc(var(--x-vel, 0) * -10deg)); }
+.xband-row-alt { margin-left: -60vw; }
+.xband-item { display: inline-flex; align-items: center; gap: clamp(18px, 2.5vw, 36px); padding-right: clamp(18px, 2.5vw, 36px);
+  font: 800 clamp(46px, 8.4vw, 132px)/1.08 var(--font-display); letter-spacing: -.05em; white-space: nowrap; }
+.xband-fill { background: var(--x-grad); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: x-grad 7s linear infinite; }
+.xband-outline { color: rgba(26, 79, 145, .1); transition: color .4s; }
+.xband-outline:hover { color: rgba(46, 143, 230, .45); }
+.xband-star { flex: none; color: var(--x-cyan); animation: x-spin-star 10s linear infinite; }
+.xband-row-alt .xband-star { color: var(--x-violet); animation-direction: reverse; }
+@keyframes x-spin-star { to { rotate: 360deg; } }
+
+/* ── Scroll-linked details ───────────────────────────────────────────── */
+/* Final-year timeline fills as you scroll past it. */
+.x-motion .xprocess[data-scroll] .xprocess-line i { transform: scaleX(clamp(0, calc((var(--p, 0) - .15) * 2.9), 1)); transition: transform .12s linear; }
+/* Devices drift at different depths. */
+@media (min-width: 561px) {
+  .x-motion .xbrowser[data-scroll] { transform: translate3d(0, calc((var(--p, .5) - .5) * 70px), 0) rotateY(14deg) rotateX(6deg); }
+  .x-motion .xphone[data-scroll] { transform: translate3d(0, calc((var(--p, .5) - .5) * -110px), 60px) rotateY(calc(-16deg + (var(--p, .5) - .5) * 14deg)) rotateX(4deg); }
+}
+.x-motion .xcube-scene[data-scroll] { translate: 0 calc((var(--p, .5) - .5) * -70px); }
+/* Inner-page banners: image parallax inside its frame. */
+.x-motion [data-scroll] > img { scale: 1.14; translate: 0 calc((var(--p, .5) - .5) * -9%); }
+
+/* ── Small polish ─────────────────────────────────────────────────────── */
+/* Fine film grain over the whole site for a printed, premium texture. */
+body::after { content: ""; position: fixed; inset: -50%; z-index: 9989; pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (max-width: 700px) {
+  .xband-row { margin-left: -60vw; }
+  .xband-row-alt { margin-left: -100vw; }
+  .xband-star { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xintro, .xcurtain, .xcur-dot, .xcur-ring { display: none !important; }
+  .xband-row { transform: none; }
+  .xband-star, .xband-fill { animation: none; }
+}

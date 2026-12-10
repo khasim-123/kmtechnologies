@@ -105,7 +105,7 @@ export function PlatformHealth() {
           <p className="sp-page-sub">Audit · Scaling plan · Competitive moats · Investor readiness</p>
         </div>
         <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-          <div style={{ fontFamily:"'Fraunces',serif", fontSize:28, fontWeight:800, color:score>=70?"#059669":score>=50?"#F97316":"#EF4444" }}>{score}%</div>
+          <div style={{ fontFamily:"var(--font-display)", fontSize:28, fontWeight:800, color:score>=70?"#059669":score>=50?"#F97316":"#EF4444" }}>{score}%</div>
           <div style={{ fontSize:11, color:"var(--muted)", fontWeight:600 }}>Platform Score<br/>{doneItems}/{totalItems} complete</div>
         </div>
       </div>
@@ -134,7 +134,7 @@ export function PlatformHealth() {
       </div>
 
       {/* 12-Month Roadmap */}
-      <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:800, color:"var(--primary)", marginBottom:20 }}>
+      <h2 style={{ fontFamily:"var(--font-display)", fontSize:24, fontWeight:800, color:"var(--primary)", marginBottom:20 }}>
         12-Month Roadmap
       </h2>
       <div style={{ display:"flex", flexDirection:"column", gap:16, marginBottom:32 }}>
@@ -161,7 +161,7 @@ export function PlatformHealth() {
       </div>
 
       {/* Competitive Moats */}
-      <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:24, fontWeight:800, color:"var(--primary)", marginBottom:16 }}>
+      <h2 style={{ fontFamily:"var(--font-display)", fontSize:24, fontWeight:800, color:"var(--primary)", marginBottom:16 }}>
         Competitive Moats
       </h2>
       <div style={{ display:"grid", gridTemplateColumns:"repeat(2,1fr)", gap:14, marginBottom:28 }}>

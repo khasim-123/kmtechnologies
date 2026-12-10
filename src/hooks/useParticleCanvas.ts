@@ -12,7 +12,8 @@ export function useParticleCanvas(canvasRef: RefObject<HTMLCanvasElement | null>
     if (!ctx) return;
 
     let w = 0, h = 0, particles: Particle[] = [], raf = 0, running = false;
-    const COLORS = ["rgba(26,60,110,", "rgba(14,165,233,", "rgba(249,115,22,"];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const COLORS = ["rgba(26,79,145,"];
 
     const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
     const mkP = (): Particle => ({
@@ -23,7 +24,7 @@ export function useParticleCanvas(canvasRef: RefObject<HTMLCanvasElement | null>
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
     });
-    const init = () => { particles = Array.from({ length: 50 }, mkP); };
+    const init = () => { particles = Array.from({ length: window.innerWidth < 700 ? 20 : 38 }, mkP); };
 
     const loop = () => {
       if (!running) return;
@@ -44,7 +45,7 @@ export function useParticleCanvas(canvasRef: RefObject<HTMLCanvasElement | null>
           const d = Math.hypot(dx, dy);
           if (d < 110) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(26,60,110,${0.07 * (1 - d / 110)})`;
+            ctx.strokeStyle = `rgba(26,79,145,${0.07 * (1 - d / 110)})`;
             ctx.lineWidth = 0.5;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);

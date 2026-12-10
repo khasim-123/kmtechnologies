@@ -1,31 +1,47 @@
-import { MessageSquare } from "lucide-react";
-import { useNavigation } from "../../context/Navigation";
-import { scrollToSection } from "../../utils";
-import { WA_NUMBER } from "../../data";
+import { ArrowRight, Globe, Smartphone, Apple, GraduationCap, UserRound, Users, Phone } from "lucide-react";
+import { useBooking } from "../../components/BookingModal";
+import { WA_NUMBER, PHONE_DISPLAY, PHONE_TEL } from "../../data";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
+import { SplitWords } from "../../components/fx/SplitWords";
+import { ToolsSection } from "./ToolsSection";
+
+const FACES = [
+  { cls: "front", icon: <Smartphone size={30}/>, label: "Android" },
+  { cls: "back", icon: <Apple size={30}/>, label: "iOS" },
+  { cls: "right", icon: <Globe size={30}/>, label: "Web" },
+  { cls: "left", icon: <GraduationCap size={30}/>, label: "Projects" },
+  { cls: "top", icon: <UserRound size={30}/>, label: "Mentor" },
+  { cls: "bottom", icon: <Users size={30}/>, label: "Classes" },
+];
 
 export function LandingCTA() {
-  const { navigate } = useNavigation();
+  const { open } = useBooking();
   return (
-    <section className="lp-cta">
-      <div className="lp-cta-inner">
-        <div className="lp-cta-eyebrow">Get Started Today</div>
-        <h2 className="lp-cta-title">Ready to build something <span className="lp-cta-accent">great?</span></h2>
-        <p className="lp-cta-sub">Whether you need a web app, mobile app, technical training or a college workshop — we're ready to help. No commitment needed to start the conversation.</p>
-        <div className="lp-cta-btns">
-          <button className="lp-btn-primary lp-btn-lg" onClick={() => { scrollToSection("#contact"); }}>
-            <MessageSquare size={18}/> Start a Conversation
-          </button>
-          <a href={`https://wa.me/${WA_NUMBER}?text=Hi, I'd like to know more about KM Technologies`} className="lp-btn-wa lp-btn-lg" target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon size={18}/> Chat on WhatsApp
-          </a>
+    <section className="xsec xcta-sec" aria-labelledby="cta-title">
+      <div className="xwrap">
+        <div className="xcta" data-reveal="scale">
+          <div className="xcta-aurora" aria-hidden="true"><i/><i/><i/></div>
+          <div className="xcta-grid" aria-hidden="true"/>
+          <div className="xcta-copy">
+            <span className="xeyebrow">Free consultation · Free demo session</span>
+            <SplitWords id="cta-title" className="xtitle xcta-title" parts={["Have an app idea or a", { text: "project to finish?", className: "xgrad-text" }]}/>
+            <p className="xlead">Tell us about your app, your final year project or what you want to learn. You'll get honest advice and a clear next step — no commitment.</p>
+            <div className="xactions">
+              <button className="xbtn xbtn-primary xbtn-lg" data-magnetic onClick={() => open("meeting")}>Book a Free Call<ArrowRight size={17}/></button>
+              <a href={`https://wa.me/${WA_NUMBER}?text=Hi, I'd like to know more about KM Technologies`} className="xbtn xbtn-wa xbtn-lg" data-magnetic target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={17}/>WhatsApp Us</a>
+            </div>
+            <a className="xcta-phone" href={`tel:${PHONE_TEL}`}><span><Phone size={15}/></span>Or call us directly: <b>{PHONE_DISPLAY}</b></a>
+          </div>
+          <div className="xcube-scene" data-scroll aria-hidden="true">
+            <div className="xcube-shadow"/>
+            <div className="xcube">
+              {FACES.map(f => <div key={f.cls} className={`xcube-face xcube-${f.cls}`}>{f.icon}<span>{f.label}</span></div>)}
+            </div>
+            <div className="xorbit xorbit-1"><span/></div>
+            <div className="xorbit xorbit-2"><span/></div>
+          </div>
         </div>
-        <div className="lp-cta-links">
-          <button onClick={() => navigate("page-services")}>Web & Mobile Development →</button>
-          <button onClick={() => navigate("page-training")}>Training Programs →</button>
-          <button onClick={() => navigate("page-portfolio")}>View Our Work →</button>
-          <button onClick={() => navigate("page-about")}>About Us →</button>
-        </div>
+        <ToolsSection/>
       </div>
     </section>
   );

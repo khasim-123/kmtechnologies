@@ -1,0 +1,180 @@
+/* =====================================================================
+   Mobile polish — loaded after redesign.css and motion.css.
+   Everything here is scoped to small screens.
+   ===================================================================== */
+
+@media (max-width: 1100px) {
+  /* Desktop links are hidden here, so push the menu button to the right edge. */
+  .xnav-links + .xnav-right { margin-left: auto; }
+}
+
+/* ── Sticky action bar (phones only) ─────────────────────────────── */
+.xmbar { display: none; }
+@media (max-width: 760px) {
+  .xmbar { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 120; display: flex; align-items: center; gap: 6px; padding: 6px;
+    border-radius: 20px; background: rgba(11, 26, 51, .92); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 20px 40px -12px rgba(11, 26, 51, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+    transform: translateY(calc(100% + 24px)); opacity: 0; transition: transform .5s var(--ease-out), opacity .4s; }
+  .xmbar.is-on { transform: none; opacity: 1; }
+  .xmbar-btn { flex: none; width: 58px; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 15px;
+    font: 700 10.5px var(--font-body); color: #E6EEFA; text-decoration: none; background: rgba(255, 255, 255, .07); -webkit-tap-highlight-color: transparent; transition: transform .2s, background .2s; }
+  .xmbar-btn svg { color: #6CC8FF; }
+  .xmbar-wa svg { color: #25D366; }
+  .xmbar-cta { flex: 1; height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 15px; cursor: pointer;
+    font: 700 15px var(--font-display); letter-spacing: -.01em; color: #fff; background: var(--x-grad-btn); box-shadow: 0 10px 20px -10px rgba(46, 143, 230, .8); -webkit-tap-highlight-color: transparent; transition: transform .2s; }
+  .xmbar-btn:active, .xmbar-cta:active { transform: scale(.95); }
+
+  /* The bar replaces the floating WhatsApp bubble; lift back-to-top above it. */
+  .wa-btn { display: none !important; }
+  .xtop { right: 14px !important; bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; width: 42px !important; height: 42px !important; }
+  .xfooter::after { content: ""; display: block; height: 76px; }
+}
+
+/* ── Touch feedback ──────────────────────────────────────────────── */
+@media (hover: none) {
+  .xbtn, .xs-pick, .xfp-tab, .xc-tab, .xform-chip, .xct-route, .xfp-faq-q { -webkit-tap-highlight-color: transparent; }
+  .xbtn:active { transform: scale(.97); }
+  .xs-pick:active, .xct-route:active, .xfp-tab:active { transform: scale(.98); }
+}
+
+@media (max-width: 760px) {
+  /* ── Tighter vertical rhythm ── */
+  .xsec { padding: 64px 0; }
+  .xhead { margin-bottom: 32px; }
+
+  /* ── Swipeable card rows ── */
+  .xaud-grid, .xai-grid, .xfp-ideas-grid, .xct-routes {
+    display: grid !important; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: 84%;
+    gap: 14px; max-width: none !important; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: -16px; padding: 6px 16px 22px; scroll-padding-inline: 16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .xaud-grid::-webkit-scrollbar, .xai-grid::-webkit-scrollbar, .xfp-ideas-grid::-webkit-scrollbar, .xct-routes::-webkit-scrollbar { display: none; }
+  .xaud-grid > *, .xai-grid > *, .xfp-ideas-grid > *, .xct-routes > * { scroll-snap-align: start; min-width: 0; }
+  .xfp-ideas-grid { grid-auto-columns: 72%; }
+  .xfp-ideas { overflow: hidden; }
+  .xfp-ideas .xfp-ideas-grid { margin-inline: calc(-1 * clamp(20px, 3vw, 32px)); padding-inline: clamp(20px, 3vw, 32px); scroll-padding-inline: clamp(20px, 3vw, 32px); }
+
+  /* ── Step lists become a compact vertical timeline ── */
+  .xprocess { grid-template-columns: 1fr !important; row-gap: 0 !important; gap: 0; max-width: 520px; margin-inline: auto; }
+  .xprocess-line { display: block !important; top: 30px; bottom: 30px; left: 27px; right: auto; width: 2px; height: auto; }
+  .xprocess-line i { transform: scaleY(0); transform-origin: 50% 0; }
+  .xprocess[data-visible] .xprocess-line i { transform: scaleY(1); }
+  .xprocess li { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; text-align: left; padding-bottom: 24px; }
+  .xprocess li:last-child { padding-bottom: 0; }
+  .xprocess-dot { grid-row: span 2; width: 56px; height: 56px; margin: 0; border-radius: 18px; box-shadow: 0 0 0 5px #fff, 0 12px 24px -12px rgba(26, 79, 145, .6); }
+  .xsec-tint .xprocess-dot, .xs-block .xprocess-dot { box-shadow: 0 12px 24px -12px rgba(26, 79, 145, .6); }
+  .xprocess h3 { margin: 6px 0 4px; font-size: 16.5px; }
+  .xprocess p { margin: 0; max-width: none; font-size: 14px; }
+
+  /* ── App mockup: keep the dashboard inside the frame ── */
+  .xbrowser-main { padding: 12px; gap: 12px; }
+  .xbrowser-kpis { gap: 6px; }
+  .xbrowser-kpis span { padding: 8px; font-size: 13.5px; border-radius: 10px; }
+  .xbrowser-kpis small { font-size: 9.5px; }
+
+  /* ── Trust badges as a neat 2×2 grid ── */
+  .xpromises { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+  .xpromises li { justify-content: flex-start; padding: 11px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.3; box-shadow: none; }
+  .xpromises svg { flex: none; }
+
+  /* ── Mentoring page extras ── */
+  .xm-session-cards { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .xm-seg { padding: 16px; }
+  .xm-seg-min { font-size: 24px; }
+  .xm-seg h3 { font-size: 15px; }
+  .xm-seg p { font-size: 13px; }
+  .xm-topics { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+  .xm-topic { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+  .xm-topic-ico { width: 40px; height: 40px; }
+  .xm-topic b { font-size: 14.5px; }
+  .xm-topic small { font-size: 12px; }
+}
+
+@media (max-width: 560px) {
+  /* ── Full-width, evenly sized buttons ── */
+  .xactions, .xfooter-cta-actions { flex-direction: column; align-items: stretch; }
+  .xactions .xbtn, .xfooter-cta-actions .xbtn { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmbar { transition: none; }
+  .xprocess-line i { transform: none !important; }
+}
+
+/* ── Service / format picker → compact swipeable tabs ── */
+@media (max-width: 760px) {
+  .xs-picker { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: max-content; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -16px 16px; padding: 4px 16px 10px; scroll-snap-type: x proximity; scroll-padding-inline: 16px; }
+  .xs-picker::-webkit-scrollbar { display: none; }
+  .xs-pick { scroll-snap-align: start; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; box-shadow: none; }
+  .xs-pick:hover { transform: none; box-shadow: none; }
+  .xs-pick-ico { width: 36px; height: 36px; border-radius: 11px; }
+  .xs-pick-ico svg { width: 18px; height: 18px; }
+  .xs-pick-text b { font-size: 14.5px; white-space: nowrap; }
+  .xs-pick-text small, .xs-pick-num { display: none; }
+  .xs-pick.is-active { box-shadow: 0 10px 22px -14px var(--tone); }
+}
+
+/* ── Panels with cards inside: less double padding ── */
+@media (max-width: 760px) {
+  .xs-panel, .xm-panel { padding: 18px 14px; border-radius: 24px; }
+  .xs-features { gap: 10px; }
+  .xs-feature { padding: 14px; gap: 12px; }
+  .xs-panel-main h2, .xm-panel-main h2 { font-size: 24px; }
+}
+
+@media (max-width: 760px) {
+  .xs-stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+  .xs-stack-item { padding: 10px 4px; }
+  .xs-stack-item b { font-size: 11.5px; }
+  .xs-stack-item small { font-size: 10px; }
+  .xs-included { padding: 24px 14px; border-radius: 24px; }
+}
+
+/* ── Final Year Projects page ── */
+@media (max-width: 760px) {
+  .xfp-journey { gap: 14px; }
+  .xfp-journey-line { left: 20px; }
+  .xfp-journey li { grid-template-columns: 40px 1fr !important; gap: 12px !important; }
+  .xfp-journey-dot { width: 40px; height: 40px; border-radius: 13px; box-shadow: 0 0 0 4px #fff, 0 10px 20px -10px rgba(26, 79, 145, .6); }
+  .xfp-journey-dot svg { width: 17px; height: 17px; }
+  .xfp-journey-card { padding: 16px; border-radius: 18px; }
+  .xfp-journey-card h3 { margin: 10px 0 4px; font-size: 16.5px; }
+  .xfp-journey-card p { font-size: 14px; }
+  .xfp-intro { gap: 32px; }
+  .xfp-degrees li { padding: 6px 11px; font-size: 12.5px; }
+  .xfp-compare { padding: 24px 16px; }
+  .xfp-col { padding: 18px 16px; }
+  .xfp-col li { font-size: 14px; }
+  .xfp-faq-q { padding: 16px; font-size: 15px; }
+  .xfp-faq-a p { padding: 0 16px 16px; font-size: 14.5px; }
+}
+@media (max-width: 760px) {
+  .xfp-tabs { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; }
+  .xfp-tab { scroll-snap-align: start; }
+}
+@media (max-width: 760px) {
+  .xm-topic { flex-direction: row !important; align-items: center !important; gap: 10px !important; padding: 12px !important; border-radius: 16px; }
+  .xm-topic-ico { width: 34px !important; height: 34px !important; border-radius: 10px; }
+  .xm-topic-ico svg { width: 17px; height: 17px; }
+  .xm-topic b { font-size: 13.5px !important; line-height: 1.25; }
+  .xm-topic small { display: none; }
+  .xm-batches { padding: 22px 16px; }
+}
+
+/* ── Courses page ── */
+@media (max-width: 760px) {
+  .xc-tabs { display: flex !important; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .xc-tabs::-webkit-scrollbar { display: none; }
+  .xc-tabs button { flex: none; white-space: nowrap; padding: 9px 12px; font-size: 13.5px; }
+  .xc-grid { display: grid !important; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: 86%; gap: 14px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: -16px; padding: 6px 16px 22px; scroll-padding-inline: 16px; }
+  .xc-grid::-webkit-scrollbar { display: none; }
+  .xc-grid > * { scroll-snap-align: start; min-width: 0; }
+}
+
+/* ── Stop iOS Safari zooming into form fields (needs ≥16px text) ── */
+@media (max-width: 760px) {
+  input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), textarea, select { font-size: 16px !important; }
+}

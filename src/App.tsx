@@ -1,10 +1,20 @@
 import "./App.css";
+import "./styles/redesign.css";
+import "./styles/motion.css";
+import "./styles/mobile.css";
+import { useScrollMotion }    from "./hooks/useScrollMotion";
+import { Cursor }             from "./components/fx/Cursor";
+import { Preloader }          from "./components/fx/Preloader";
+import { PageCurtain }        from "./components/fx/PageCurtain";
+import { ScrollBand }         from "./pages/landing/ScrollBand";
+import { useInteractions }    from "./hooks/useInteractions";
 import { useScrollReveal }    from "./hooks/useScrollReveal";
 import { NavigationProvider, useNavigation } from "./context/Navigation";
 import { ToastProvider }      from "./components/Toast";
 import { BookingProvider }    from "./components/BookingModal";
 import { ScrollProgress }     from "./components/ScrollProgress";
 import { BackToTop }          from "./components/BackToTop";
+import { MobileBar }          from "./components/MobileBar";
 import { RoleGuard }          from "./components/RoleGuard";
 import { Nav }                from "./components/Nav";
 import { Footer }             from "./components/Footer";
@@ -12,20 +22,19 @@ import { WhatsAppIcon }       from "./components/WhatsAppIcon";
 import { Contact }            from "./components/Contact";
 import { WA_NUMBER }          from "./data";
 import { LandingHero }        from "./pages/landing/LandingHero";
-import { AudienceCards }      from "./pages/landing/AudienceCards";
-import { FeaturedWork }       from "./pages/landing/FeaturedWork";
-import { WhyUs }              from "./pages/landing/WhyUs";
+import { ServicesOverview }   from "./pages/landing/ServicesOverview";
+import { FinalYearProjects }  from "./pages/landing/FinalYearProjects";
+import { Mentoring }          from "./pages/landing/Mentoring";
 import { LandingCTA }         from "./pages/landing/LandingCTA";
-import { EmailCaptureInline } from "./components/EmailCapture";
 import { StudentsPage }       from "./pages/students/StudentsPage";
-import { CollegesPage }       from "./pages/colleges/CollegesPage";
+import { FinalYearProjectsPage } from "./pages/projects/FinalYearProjectsPage";
+import { MentoringPage }      from "./pages/mentoring/MentoringPage";
+import { ContactPage }        from "./pages/contact/ContactPage";
 import { ServicesPage }       from "./pages/services/ServicesPage";
 import { TrainingLandingPage }from "./pages/training/TrainingLandingPage";
 import { PortfolioPage }      from "./pages/portfolio/PortfolioPage";
 import { AboutPage }          from "./pages/about/AboutPage";
 import { PricingPage }        from "./pages/pricing/PricingPage";
-import { CollegeLandingPage } from "./pages/college/CollegeLandingPage";
-import { CollegePage }        from "./pages/CollegePage";
 import { StudentPage }        from "./pages/StudentPage";
 import { TrainingPage }       from "./pages/TrainingPage";
 import { CorporatePage }      from "./pages/CorporatePage";
@@ -35,18 +44,20 @@ import { StudentPortal }      from "./student/StudentPortal";
 import { TrainerPortal }      from "./trainer/TrainerPortal";
 import { AdminPortal }        from "./pages/AdminPortal";
 import { TrustSection }       from "./pages/landing/TrustSection";
-import { ToolsSection }       from "./pages/landing/ToolsSection";
+import { AppDevelopment }     from "./pages/landing/AppDevelopment";
 import { SkillAssessment }    from "./tools/SkillAssessment";
 import { CostEstimator }      from "./tools/CostEstimator";
-import { RoiCalculator }      from "./tools/RoiCalculator";
 import { CRMPortal }          from "./crm/CRMPortal";
 import { ToolPage }           from "./pages/tools/ToolPage";
 
 const WA_FLOAT = (
-  <a href={`https://wa.me/${WA_NUMBER}?text=Hi!`} className="wa-btn" target="_blank"
-     rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <WhatsAppIcon size={24}/><span className="wa-tooltip">Chat on WhatsApp</span>
-  </a>
+  <>
+    <a href={`https://wa.me/${WA_NUMBER}?text=Hi!`} className="wa-btn" target="_blank"
+       rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+      <WhatsAppIcon size={24}/><span className="wa-tooltip">Chat on WhatsApp</span>
+    </a>
+    <MobileBar/>
+  </>
 );
 
 function LandingPage() {
@@ -57,18 +68,12 @@ function LandingPage() {
       <ScrollProgress/><Nav/>
       <main id="main-content" aria-label="Page content">
         <LandingHero/>
-        <AudienceCards/>
-        <ToolsSection/>
-        <FeaturedWork/>
+        <ServicesOverview/>
+        <ScrollBand/>
+        <AppDevelopment/>
+        <FinalYearProjects/>
+        <Mentoring/>
         <TrustSection/>
-        <WhyUs/>
-        <section className="ec-section">
-          <div className="ec-section-grid">
-            <EmailCaptureInline context="student"/>
-            <EmailCaptureInline context="college"/>
-            <EmailCaptureInline context="client"/>
-          </div>
-        </section>
         <LandingCTA/>
         <Contact/>
       </main>
@@ -77,31 +82,44 @@ function LandingPage() {
   );
 }
 
-function DedicatedPage({ children }: { children: React.ReactNode }) {
+function DedicatedPage({ children, contact = true }: { children: React.ReactNode; contact?: boolean }) {
   useScrollReveal();
   return (
     <>
-      <ScrollProgress/><Nav/>{children}<Contact/><Footer/><BackToTop/>{WA_FLOAT}
+      <ScrollProgress/><Nav/>{children}{contact && <Contact/>}<Footer/><BackToTop/>{WA_FLOAT}
     </>
   );
 }
 
 function AppRouter() {
   const { page } = useNavigation();
+  useInteractions();
+  useScrollMotion(page);
+  const marketing = !page.endsWith("-portal") && page !== "page-crm";
+  return (
+    <>
+      <div className="xpage" key={page}><Routes page={page}/></div>
+      {marketing && <><Cursor/><PageCurtain page={page}/><Preloader/></>}
+    </>
+  );
+}
+
+function Routes({ page }: { page: ReturnType<typeof useNavigation>["page"] }) {
 
   if (page === "student-portal") return <StudentPortal/>;
   if (page === "trainer-portal") return <RoleGuard roles={["Faculty","Admin","CollegeAdmin"]}><TrainerPortal/></RoleGuard>;
   if (page === "admin-portal")   return <RoleGuard roles={["Admin"]}><AdminPortal/></RoleGuard>;
 
+  if (page === "page-contact")   return <DedicatedPage contact={false}><ContactPage/></DedicatedPage>;
+  if (page === "page-mentoring") return <DedicatedPage><MentoringPage/></DedicatedPage>;
+  if (page === "page-projects")  return <DedicatedPage><FinalYearProjectsPage/></DedicatedPage>;
   if (page === "page-students")  return <DedicatedPage><StudentsPage/></DedicatedPage>;
-  if (page === "page-colleges")  return <DedicatedPage><CollegesPage/></DedicatedPage>;
   if (page === "page-clients")   return <DedicatedPage><ServicesPage/></DedicatedPage>;
   if (page === "page-services")  return <DedicatedPage><ServicesPage/></DedicatedPage>;
   if (page === "page-training")  return <DedicatedPage><TrainingLandingPage/></DedicatedPage>;
   if (page === "page-portfolio") return <DedicatedPage><PortfolioPage/></DedicatedPage>;
   if (page === "page-about")     return <DedicatedPage><AboutPage/></DedicatedPage>;
   if (page === "page-pricing")   return <DedicatedPage><PricingPage/></DedicatedPage>;
-  if (page === "page-college")    return <DedicatedPage><CollegeLandingPage/></DedicatedPage>;
 
   if (page === "page-skill-test") return (
     <DedicatedPage>
@@ -117,17 +135,10 @@ function AppRouter() {
       </ToolPage>
     </DedicatedPage>
   );
-  if (page === "page-roi")        return (
-    <DedicatedPage>
-      <ToolPage title="Placement ROI Calculator" sub="See the projected impact of KM Technologies training on your college's placement outcomes." back="page-colleges">
-        <RoiCalculator/>
-      </ToolPage>
-    </DedicatedPage>
-  );
   if (page === "page-crm")        return <RoleGuard roles={["Faculty","Admin","CollegeAdmin"]}><CRMPortal/></RoleGuard>;
 
   const SHOWCASE: Partial<Record<typeof page, React.ReactNode>> = {
-    college: <CollegePage/>, student: <StudentPage/>, training: <TrainingPage/>,
+    student: <StudentPage/>, training: <TrainingPage/>,
     corporate: <CorporatePage/>, placement: <PlacementPage/>, admin: <AdminPage/>,
   };
   if (page !== "home" && SHOWCASE[page]) {

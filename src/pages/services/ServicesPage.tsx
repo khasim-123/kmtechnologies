@@ -1,12 +1,16 @@
 import { useState } from "react";
-import { Globe, Smartphone, Server, CheckCircle2, ArrowRight, Layers, ShieldCheck, Clock, Zap, Cloud, Database, Code2 } from "lucide-react";
+import { Globe, Smartphone, Server, ArrowRight, Layers, ShieldCheck, Clock, Zap, Cloud, Database, Code2, LayoutDashboard, CreditCard,
+  MessageSquare, ClipboardList, Rocket, Lock, BadgeCheck, MonitorPlay, Store, Wrench, FileCode2, Calculator, TrendingUp, Check } from "lucide-react";
 import { PageLayout } from "../PageLayout";
-import { scrollToSection } from "../../utils";
+import { useBooking } from "../../components/BookingModal";
+import { useNavigation } from "../../context/Navigation";
+import { SplitWords } from "../../components/fx/SplitWords";
+import servicesVisual from "../../assets/visuals/concept-services.webp";
 
 const TABS = [
-  { id:"web",    icon: <Globe size={18}/>,       label: "Web Applications" },
-  { id:"mobile", icon: <Smartphone size={18}/>,  label: "Mobile Apps" },
-  { id:"enterprise", icon: <Server size={18}/>,  label: "Enterprise" },
+  { id:"web",     icon: <Globe size={22}/>,           label: "Web Applications",    short: "Websites, portals & dashboards",   tone: "blue" },
+  { id:"mobile",  icon: <Smartphone size={22}/>,      label: "Android & iOS Apps",  short: "One codebase, both app stores",    tone: "violet" },
+  { id:"backend", icon: <LayoutDashboard size={22}/>, label: "Admin Panels & APIs", short: "Admin, APIs, payments & hosting",  tone: "cyan" },
 ];
 
 const TAB_CONTENT: Record<string, {
@@ -16,7 +20,7 @@ const TAB_CONTENT: Record<string, {
   example: { title: string; result: string; icon: string };
 }> = {
   web: {
-    headline: "Custom web applications — from MVP to enterprise",
+    headline: "Custom websites & web apps — from first version to full product",
     desc: "We design and build production-ready web applications using modern technology stacks. Every project gets a senior developer, a QA tester and a clear timeline.",
     features: [
       { icon: <Layers size={20}/>,      title: "Full Stack Architecture",   desc: "ASP.NET Core backend, React frontend, SQL Server or PostgreSQL, hosted on Azure App Service." },
@@ -57,136 +61,163 @@ const TAB_CONTENT: Record<string, {
     ],
     example: { icon:"📱", title:"Logistics Tracking App", result:"Real-time driver tracking with offline sync. Deployed to 200+ users on day one." },
   },
-  enterprise: {
-    headline: "Enterprise-scale systems built for real workloads",
-    desc: "For businesses that need more than a website — complex workflows, multi-role systems, data-heavy operations and cloud-native infrastructure.",
+  backend: {
+    headline: "Admin panels, APIs & backends that power your app",
+    desc: "Every app needs a reliable backend and a simple way to manage it. We build the admin panel, APIs and database behind your web and mobile apps — and host them for you.",
     features: [
-      { icon: <Layers size={20}/>,      title: "Microservices Architecture",  desc: "Decoupled services, API gateways, Docker containers and Kubernetes for large-scale systems." },
-      { icon: <ShieldCheck size={20}/>, title: "Enterprise Security",         desc: "OWASP compliance, data encryption, audit logs, role-based access at the row level." },
-      { icon: <Database size={20}/>,    title: "Data Engineering",            desc: "Complex reporting, data warehousing, scheduled jobs and business intelligence dashboards." },
-      { icon: <Zap size={20}/>,         title: "High Availability",           desc: "Load balancing, auto-scaling, disaster recovery, 99.99% uptime SLA available." },
-      { icon: <Cloud size={20}/>,       title: "Azure Enterprise Services",   desc: "Azure Service Bus, Event Hub, Blob Storage, Key Vault, Active Directory integration." },
-      { icon: <Clock size={20}/>,       title: "Dedicated Support Team",      desc: "Named account manager, SLA-backed support, quarterly architecture reviews." },
+      { icon: <LayoutDashboard size={20}/>, title: "Admin Dashboards",         desc: "Manage users, orders, content and reports from one clean, role-based admin panel." },
+      { icon: <Server size={20}/>,          title: "REST APIs",                desc: "Secure, documented APIs shared by your Android, iOS and web apps." },
+      { icon: <ShieldCheck size={20}/>,     title: "Login & User Roles",       desc: "OTP, email and social login with role-based access for admins, staff and customers." },
+      { icon: <CreditCard size={20}/>,      title: "Payments & Integrations",  desc: "Razorpay / UPI payments, SMS, email, WhatsApp and maps integrations." },
+      { icon: <Cloud size={20}/>,           title: "Hosting & Deployment",     desc: "Cloud hosting, SSL, custom domain and automated deployments handled by us." },
+      { icon: <Clock size={20}/>,           title: "Maintenance & Support",    desc: "Bug fixes, updates and new features after launch — 3 months of support included." },
     ],
     stack: [
-      { icon:"⚡", name:"ASP.NET Core",   cat:"Backend" },
-      { icon:"🐳", name:"Docker / K8s",   cat:"Containers" },
-      { icon:"☁️", name:"Azure Enterprise",cat:"Cloud" },
-      { icon:"🗄️", name:"SQL Server",     cat:"Database" },
-      { icon:"⚙️", name:"gRPC",           cat:"Services" },
-      { icon:"🔧", name:"Azure DevOps",   cat:"CI/CD" },
+      { icon:"⚡", name:"ASP.NET Core",  cat:"Backend" },
+      { icon:"💳", name:"Razorpay",      cat:"Payments" },
+      { icon:"🗄️", name:"SQL Server",   cat:"Database" },
+      { icon:"🐘", name:"PostgreSQL",    cat:"Database" },
+      { icon:"🔥", name:"Firebase",      cat:"Realtime" },
+      { icon:"☁️", name:"Azure",         cat:"Cloud" },
     ],
-    example: { icon:"👥", title:"HR Management System — 30% performance gain", result:"Query optimisation and caching reduced API response time by 30% under production load." },
+    example: { icon:"👥", title:"HR Management System — 30% faster", result:"Query optimisation and caching reduced API response time by 30% under production load." },
   },
 };
 
 const PROCESS = [
-  { icon:<MessageSquare/>, step:"01", title:"Free Consultation", desc:"Tell us what you need. No jargon, no pressure — just a straightforward conversation about your goals." },
-  { icon:<ClipboardList/>,  step:"02", title:"Scope & Estimate",  desc:"Clear project plan, technology recommendation, timeline and pricing. Sent within 48 hours." },
-  { icon:<Code2/>,          step:"03", title:"Build & Review",    desc:"Weekly progress demos. You see the product being built, not just hear about it." },
-  { icon:<RocketIcon/>,     step:"04", title:"Launch & Support",  desc:"Azure deployment, documentation handover and 3 months of free post-delivery support." },
+  { icon: MessageSquare, title: "Free consultation", text: "Tell us what you need. No jargon, no pressure — just a clear conversation about your goals." },
+  { icon: ClipboardList, title: "Scope & estimate", text: "Project plan, technology choice, timeline and price — sent within 48 hours." },
+  { icon: Code2, title: "Build & review", text: "Weekly demos with a live preview link. You see the product being built." },
+  { icon: Rocket, title: "Launch & support", text: "Store publishing or cloud deployment, handover and 3 months of free support." },
 ];
 
-import { MessageSquare, ClipboardList, Rocket as RocketIcon } from "lucide-react";
+const INCLUDED = [
+  { icon: <Lock size={18}/>, text: "NDA signed before we discuss your project" },
+  { icon: <BadgeCheck size={18}/>, text: "Dedicated QA tester on every project" },
+  { icon: <MonitorPlay size={18}/>, text: "Weekly progress demo with a live preview link" },
+  { icon: <Store size={18}/>, text: "Play Store & App Store publishing handled by us" },
+  { icon: <Wrench size={18}/>, text: "3 months of free post-delivery support" },
+  { icon: <FileCode2 size={18}/>, text: "Full source code and documentation handover" },
+];
 
 export function ServicesPage() {
   const [tab, setTab] = useState("web");
   const content = TAB_CONTENT[tab];
+  const active = TABS.find(t => t.id === tab) ?? TABS[0];
+  const { open } = useBooking();
+  const { navigate } = useNavigation();
 
   return (
     <PageLayout
-      badge="Development Services"
-      title="We build products that scale."
-      subtitle="From a simple business website to a complex enterprise platform — KM Technologies handles the full stack: design, development, testing, deployment and support."
-      gradient="linear-gradient(135deg,#1A3C6E 0%,#0a2347 55%,#0f2a52 100%)"
-      eyebrow="Services"
+      badge="Web & Mobile App Development"
+      title="We build web & mobile apps."
+      subtitle="Websites, web apps and Android & iOS apps — with the admin panel and backend behind them. Design, development, testing, store publishing and support, all in one team."
+      eyebrow="App Development"
     >
-      {/* Tabs */}
-      <div className="pg-tabs-wrap">
-        <div className="pg-tabs">
-          {TABS.map(t => (
-            <button key={t.id} className={`pg-tab${tab===t.id?" active":""}`} onClick={() => setTab(t.id)}>
-              {t.icon}{t.label}
+      {/* Service selector */}
+      <div className="xs-block">
+        <header className="xhead xhead-center">
+          <span className="xeyebrow" data-reveal>What we build</span>
+          <SplitWords className="xtitle" parts={["Pick what you need —", { text: "we build all of it.", className: "xgrad-text" }]}/>
+        </header>
+        <div className="xs-picker" role="tablist" aria-label="Services" data-stagger>
+          {TABS.map((t, i) => (
+            <button key={t.id} role="tab" aria-selected={tab === t.id} className={`xs-pick xtone-${t.tone}${tab === t.id ? " is-active" : ""}`}
+                    onClick={() => setTab(t.id)} data-reveal="up" data-spot>
+              <span className="xs-pick-ico">{t.icon}</span>
+              <span className="xs-pick-text"><b>{t.label}</b><small>{t.short}</small></span>
+              <span className="xs-pick-num" aria-hidden="true">0{i + 1}</span>
+              <span className="xs-pick-bar" aria-hidden="true"/>
             </button>
           ))}
         </div>
-      </div>
 
-      {/* Tab content */}
-      <div className="pg-tab-content">
-        <div className="pg-tab-left">
-          <h2 className="pg-tab-headline">{content.headline}</h2>
-          <p className="pg-tab-desc">{content.desc}</p>
-          <div className="pg-features-grid">
-            {content.features.map(f => (
-              <div key={f.title} className="pg-feature-card">
-                <div className="pg-feat-icon">{f.icon}</div>
-                <div>
-                  <div className="pg-feat-title">{f.title}</div>
-                  <div className="pg-feat-desc">{f.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="pg-tab-right">
-          <div className="pg-stack-card">
-            <div className="pg-stack-label">Technology Stack</div>
-            <div className="pg-stack-grid">
-              {content.stack.map(s => (
-                <div key={s.name} className="pg-stack-item">
-                  <span className="pg-stack-icon">{s.icon}</span>
-                  <div className="pg-stack-name">{s.name}</div>
-                  <div className="pg-stack-cat">{s.cat}</div>
+        {/* Detail panel */}
+        <div className={`xs-panel xtone-${active.tone}`} key={tab} role="tabpanel">
+          <div className="xs-panel-main">
+            <span className="xs-panel-tag">{active.icon}{active.label}</span>
+            <h2>{content.headline}</h2>
+            <p className="xlead">{content.desc}</p>
+            <div className="xs-features">
+              {content.features.map((f, i) => (
+                <div key={f.title} className="xs-feature" style={{ "--fi": i } as React.CSSProperties}>
+                  <span className="xs-feature-ico">{f.icon}</span>
+                  <div><b>{f.title}</b><p>{f.desc}</p></div>
                 </div>
               ))}
             </div>
           </div>
-          <div className="pg-example-card">
-            <div className="pg-example-icon">{content.example.icon}</div>
-            <div>
-              <div className="pg-example-title">{content.example.title}</div>
-              <div className="pg-example-result">{content.example.result}</div>
+
+          <aside className="xs-panel-side">
+            <figure className="xs-visual" data-scroll>
+              <img src={servicesVisual} alt="Concept illustration of a connected web, mobile, cloud and API delivery workflow" width="1200" height="675" loading="lazy"/>
+            </figure>
+            <div className="xs-stack">
+              <span className="xs-side-label">Technology stack</span>
+              <div className="xs-stack-grid">
+                {content.stack.map((t, i) => (
+                  <div key={t.name} className="xs-stack-item" style={{ "--fi": i } as React.CSSProperties}>
+                    <span aria-hidden="true">{t.icon}</span><b>{t.name}</b><small>{t.cat}</small>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-          <button className="lp-btn-primary" style={{ width:"100%", justifyContent:"center" }} onClick={() => scrollToSection("#contact")}>
-            Discuss Your Project <ArrowRight size={16}/>
-          </button>
+            <div className="xs-case">
+              <span className="xs-case-ico" aria-hidden="true">{content.example.icon}</span>
+              <div>
+                <span className="xs-side-label"><TrendingUp size={13}/>From our projects</span>
+                <b>{content.example.title}</b>
+                <p>{content.example.result}</p>
+              </div>
+            </div>
+            <button className="xbtn xbtn-primary xbtn-lg xs-cta" data-magnetic onClick={() => open("quote")}>Get a free quote<ArrowRight size={17}/></button>
+          </aside>
         </div>
       </div>
 
       {/* Process */}
-      <div className="pg-section">
-        <h2 className="pg-section-title">How we work</h2>
-        <div className="pg-process-grid">
-          {PROCESS.map(s => (
-            <div key={s.step} className="pg-process-step">
-              <div className="pg-ps-num">{s.step}</div>
-              <div className="pg-ps-icon">{s.icon}</div>
-              <div className="pg-ps-title">{s.title}</div>
-              <div className="pg-ps-desc">{s.desc}</div>
-            </div>
+      <div className="xs-block">
+        <header className="xhead xhead-center">
+          <span className="xeyebrow" data-reveal>How we work</span>
+          <SplitWords className="xtitle" parts={["From first call to launch", { text: "in four clear steps.", className: "xgrad-text" }]}/>
+        </header>
+        <ol className="xprocess" data-reveal="up" data-scroll>
+          <span className="xprocess-line" aria-hidden="true"><i/></span>
+          {PROCESS.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} style={{ "--si": i } as React.CSSProperties}>
+              <span className="xprocess-dot"><Icon size={20}/><b>{i + 1}</b></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
-      {/* Guarantees */}
-      <div className="pg-section">
-        <h2 className="pg-section-title">What's always included</h2>
-        <div className="pg-guarantees-grid">
-          {[
-            ["🔒", "NDA signed before we discuss your project"],
-            ["✅", "Dedicated QA tester on every engagement"],
-            ["📋", "Weekly progress demo with live preview link"],
-            ["☁️", "Azure cloud deployment handled by us"],
-            ["🛠", "3 months free post-delivery support"],
-            ["📄", "Full source code and documentation handover"],
-          ].map(([_icon, text]) => (
-            <div key={String(text)} className="pg-guarantee-item">
-              <CheckCircle2 size={16} strokeWidth={2.5} style={{ color:"var(--success)", flexShrink:0 }}/>
-              <span>{text}</span>
-            </div>
+      {/* Included */}
+      <div className="xs-block xs-included" data-reveal="up">
+        <div className="xs-included-head">
+          <span className="xeyebrow">Always included</span>
+          <h2>Every project comes with <span className="xgrad-text">peace of mind.</span></h2>
+        </div>
+        <ul className="xs-included-grid" data-stagger>
+          {INCLUDED.map(it => (
+            <li key={it.text} data-reveal="up">
+              <span className="xs-inc-ico">{it.icon}</span>{it.text}<Check size={16} strokeWidth={3} className="xs-inc-check"/>
+            </li>
           ))}
+        </ul>
+      </div>
+
+      {/* CTA */}
+      <div className="xab-cta" data-reveal="scale" data-spot>
+        <div className="xcard-spot" aria-hidden="true"/>
+        <div>
+          <span className="xfooter-kicker"><span className="xchip-dot"/>Free quote within 48 hours</span>
+          <h2>Tell us about your app. <span className="xgrad-text">We&apos;ll plan the rest.</span></h2>
+        </div>
+        <div className="xfooter-cta-actions">
+          <button className="xbtn xbtn-primary xbtn-lg" data-magnetic onClick={() => open("quote")}>Get a Free Quote<ArrowRight size={17}/></button>
+          <button className="xbtn xbtn-lg xfooter-wa" data-magnetic onClick={() => navigate("page-estimator")}><Calculator size={17}/>Estimate the cost</button>
         </div>
       </div>
     </PageLayout>

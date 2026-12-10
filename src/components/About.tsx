@@ -20,7 +20,7 @@ function FounderCard() {
             <img src={logoImage} alt="" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
           </div>
           <div>
-            <div style={{ color:"#fff", fontSize:20, fontWeight:800, fontFamily:"'Fraunces',serif", lineHeight:1.2 }}>Khasim Meeravali</div>
+            <div style={{ color:"#fff", fontSize:20, fontWeight:800, fontFamily:"var(--font-display)", lineHeight:1.2 }}>Khasim Meeravali</div>
             <div style={{ color:"rgba(255,255,255,0.55)", fontSize:11, fontWeight:600, letterSpacing:"0.1em", textTransform:"uppercase", marginTop:3 }}>Founder & Lead Developer</div>
           </div>
         </div>
@@ -28,7 +28,7 @@ function FounderCard() {
         <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:22 }}>
           {[["10+","Years Exp."],["500+","Students"],["15+","Team Size"],["3+","Domains"]].map(([n,l]) => (
             <div key={l} style={{ background:"rgba(255,255,255,0.08)", borderRadius:12, padding:"13px 14px", backdropFilter:"blur(6px)" }}>
-              <div style={{ color:"var(--accent)", fontSize:22, fontWeight:800, fontFamily:"'Fraunces',serif", lineHeight:1 }}>{n}</div>
+              <div style={{ color:"var(--accent)", fontSize:22, fontWeight:800, fontFamily:"var(--font-display)", lineHeight:1 }}>{n}</div>
               <div style={{ color:"rgba(255,255,255,0.5)", fontSize:9, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.07em", marginTop:3 }}>{l}</div>
             </div>
           ))}
@@ -86,7 +86,7 @@ export function About() {
             <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(26,60,110,0.75) 0%,rgba(26,60,110,0.2) 60%,transparent 100%)" }} aria-hidden="true" />
             <div style={{ position:"absolute", top:"50%", left:36, transform:"translateY(-50%)" }}>
               <div style={{ color:"rgba(255,255,255,0.7)", fontSize:11, fontWeight:600, letterSpacing:"0.12em", textTransform:"uppercase", marginBottom:6 }}>Our Team</div>
-              <div style={{ color:"#fff", fontSize:22, fontWeight:800, fontFamily:"'Fraunces',serif", lineHeight:1.2, marginBottom:10 }}>Developers · Testers · Trainers</div>
+              <div style={{ color:"#fff", fontSize:22, fontWeight:800, fontFamily:"var(--font-display)", lineHeight:1.2, marginBottom:10 }}>Developers · Testers · Trainers</div>
               <div style={{ display:"flex", gap:8 }} aria-hidden="true">
                 {[TEAM_IMGS.dev1,TEAM_IMGS.dev2,TEAM_IMGS.dev3].map((src,i) => (
                   <img key={src} src={src} alt="" loading="lazy" style={{ width:40, height:40, borderRadius:"50%", objectFit:"cover", border:"2px solid rgba(255,255,255,0.8)", marginLeft:i===0?0:-10 }} />

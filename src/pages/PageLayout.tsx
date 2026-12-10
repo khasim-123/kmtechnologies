@@ -1,40 +1,30 @@
 import type { ReactNode } from "react";
-import { ArrowLeft } from "lucide-react";
-import { useNavigation } from "../context/Navigation";
+import { PageHero } from "../components/fx/PageHero";
+import type { HeroVariant } from "../three/heroScene";
 
 interface Props {
   badge: string;
   title: string;
   subtitle: string;
-  gradient: string;
+  /** Legacy prop from the previous hero; kept for compatibility, no longer rendered. */
+  gradient?: string;
   eyebrow: string;
+  variant?: HeroVariant;
   children: ReactNode;
 }
 
-export function PageLayout({ badge, title, subtitle, gradient, eyebrow, children }: Props) {
-  const { navigate } = useNavigation();
+/** Each section of the site gets its own 3D centrepiece. */
+const VARIANTS: Record<string, HeroVariant> = {
+  Services: "knot", "App Development": "knot", "Our Work": "knot", Courses: "ring",
+  Training: "ring", Students: "ring", "Final Year Projects": "ring", Mentoring: "core", Contact: "pill",
+  Colleges: "pill", Pricing: "pill",
+  "Our Story": "core",
+};
 
+export function PageLayout({ badge, title, subtitle, eyebrow, variant, children }: Props) {
   return (
     <div className="pg-root">
-      {/* Breadcrumb */}
-      <div className="pg-breadcrumb">
-        <button className="pg-back-btn" onClick={() => navigate("home")}>
-          <ArrowLeft size={16}/> Back to Home
-        </button>
-        <span className="pg-crumb-sep">/</span>
-        <span className="pg-crumb-current">{eyebrow}</span>
-      </div>
-
-      {/* Hero */}
-      <div className="pg-hero" style={{ background: gradient }}>
-        <div className="pg-hero-inner">
-          <div className="pg-hero-badge">{badge}</div>
-          <h1 className="pg-hero-title">{title}</h1>
-          <p className="pg-hero-sub">{subtitle}</p>
-        </div>
-      </div>
-
-      {/* Content */}
+      <PageHero badge={badge} title={title} subtitle={subtitle} crumb={eyebrow} variant={variant ?? VARIANTS[eyebrow] ?? "knot"}/>
       <div className="pg-body">
         {children}
       </div>

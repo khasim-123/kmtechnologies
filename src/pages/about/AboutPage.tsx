@@ -1,23 +1,32 @@
-import { Award, Users, Clock, Globe, CheckCircle2, ArrowRight, Heart, Lightbulb, Shield, Zap } from "lucide-react";
+import { Award, Users, Clock, Star, ArrowRight, Heart, Lightbulb, Shield, Zap, Check, Smartphone, GraduationCap, UserRound, Quote } from "lucide-react";
 import { PageLayout } from "../PageLayout";
-import { scrollToSection } from "../../utils";
-import logoImage from "../../assets/logo.png";
-import { TEAM_IMGS } from "../../data";
+import { useBooking } from "../../components/BookingModal";
+import { SplitWords } from "../../components/fx/SplitWords";
+import { CountUp } from "../../components/fx/CountUp";
+import { WhatsAppIcon } from "../../components/WhatsAppIcon";
+import { WA_NUMBER } from "../../data";
+import aboutVisual from "../../assets/visuals/concept-about.webp";
 
 const STATS = [
-  { icon:<Clock size={20}/>,  num:"10+", label:"Years Combined Experience", color:"#1A3C6E", bg:"#EFF6FF" },
-  { icon:<Users size={20}/>,  num:"15+", label:"Developers & Testers",       color:"#059669", bg:"#F0FDF4" },
-  { icon:<Award size={20}/>,  num:"500+",label:"Students Placed",            color:"#6D28D9", bg:"#F5F3FF" },
-  { icon:<Globe size={20}/>,  num:"3+",  label:"Enterprise Domains",          color:"#B45309", bg:"#FFF7ED" },
+  { icon: <Clock size={20}/>, value: 10, suffix: "+", label: "Years of experience", tone: "blue" },
+  { icon: <Users size={20}/>, value: 15, suffix: "+", label: "Developers & testers", tone: "violet" },
+  { icon: <Award size={20}/>, value: 500, suffix: "+", label: "Students trained & placed", tone: "cyan" },
+  { icon: <Star size={20}/>, text: "4.9★", label: "Average student rating", tone: "blue" },
+];
+
+const WHAT_WE_DO = [
+  { icon: <Smartphone size={20}/>, tone: "blue", title: "Web & mobile apps", text: "Android, iOS and web apps for businesses — built, launched and supported." },
+  { icon: <GraduationCap size={20}/>, tone: "violet", title: "Final year projects", text: "Real projects students can build, understand and defend in their viva." },
+  { icon: <UserRound size={20}/>, tone: "cyan", title: "Mentoring & classes", text: "1:1 mentorship, small group classes and career-focused software coaching." },
 ];
 
 const VALUES = [
-  { icon:<Award size={20}/>,     color:"#1A3C6E", title:"Quality over speed",       desc:"We'd rather miss a deadline than ship something we're not proud of. Every line of code is reviewed." },
-  { icon:<Shield size={20}/>,    color:"#059669", title:"Transparency always",       desc:"Weekly demos, honest timelines, clear pricing. No surprises — you always know where your project stands." },
-  { icon:<Heart size={20}/>,     color:"#EF4444", title:"Long-term relationships",   desc:"Our best clients are the ones who come back. We measure success by your success, not just by deliveries." },
-  { icon:<Lightbulb size={20}/>, color:"#B45309", title:"Practical knowledge",       desc:"We train what we use. Every course is taught by developers who are actively building enterprise systems." },
-  { icon:<Zap size={20}/>,       color:"#6D28D9", title:"Speed with craft",          desc:"Fast delivery doesn't mean cutting corners. We use modern toolchains that let us move fast and stay clean." },
-  { icon:<Users size={20}/>,     color:"#0EA5E9", title:"Invest in people",          desc:"500+ students placed is not just a statistic. It's families who got better jobs because we cared enough to teach well." },
+  { icon: <Award size={20}/>, tone: "blue", title: "Quality over speed", desc: "We'd rather miss a deadline than ship something we're not proud of. Every line of code is reviewed." },
+  { icon: <Shield size={20}/>, tone: "cyan", title: "Transparency always", desc: "Weekly demos, honest timelines, clear pricing. You always know where your project stands." },
+  { icon: <Heart size={20}/>, tone: "violet", title: "Long-term relationships", desc: "Our best clients and students come back. We measure success by yours, not just by deliveries." },
+  { icon: <Lightbulb size={20}/>, tone: "blue", title: "Practical knowledge", desc: "We teach what we use. Every class is led by developers who are actively building real systems." },
+  { icon: <Zap size={20}/>, tone: "cyan", title: "Speed with craft", desc: "Fast delivery doesn't mean cutting corners. Modern tooling lets us move fast and stay clean." },
+  { icon: <Users size={20}/>, tone: "violet", title: "Invest in people", desc: "500+ students placed is not just a statistic — it's families who got better jobs because we taught well." },
 ];
 
 const ACHIEVEMENTS = [
@@ -26,107 +35,113 @@ const ACHIEVEMENTS = [
   "Automated 90% of client intake workflows in production",
   "Led enterprise systems across Legal Tech, HR Tech and AgriTech domains",
   "Active mentor to 15+ junior developers placed in IT companies",
-  "Conducted 20+ workshops across engineering colleges in Hyderabad",
 ];
 
 export function AboutPage() {
+  const { open } = useBooking();
   return (
     <PageLayout
-      badge="About Us"
-      title="Built from enterprise. Driven by purpose."
-      subtitle="KM Technologies is not a classroom project or a side hustle. It's a team of experienced developers, testers and trainers who have shipped real production systems — and want to help others do the same."
-      gradient="linear-gradient(135deg,#1A3C6E 0%,#7C3AED 50%,#DB2777 100%)"
+      badge="About us"
+      title="We build apps. We grow developers."
+      subtitle="KM Technologies is a team of senior developers, testers and mentors from Hyderabad. We ship real apps for businesses — and help students and professionals learn to do the same."
       eyebrow="Our Story"
     >
       {/* Stats */}
-      <div className="pg-outcomes-grid">
+      <div className="xab-stats" data-stagger>
         {STATS.map(s => (
-          <div key={s.label} className="pg-outcome-card">
-            <div className="pg-outcome-icon" style={{ background:s.bg, color:s.color }}>{s.icon}</div>
-            <div className="pg-outcome-num" style={{ color:s.color }}>{s.num}</div>
-            <div className="pg-outcome-label">{s.label}</div>
+          <div key={s.label} className={`xab-stat xtone-${s.tone}`} data-reveal="up" data-spot>
+            <div className="xcard-spot" aria-hidden="true"/>
+            <span className="xab-stat-ico">{s.icon}</span>
+            <b>{typeof s.value === "number" ? <CountUp value={s.value} suffix={s.suffix}/> : s.text}</b>
+            <span>{s.label}</span>
           </div>
         ))}
       </div>
 
-      {/* Team photo */}
-      <div style={{ borderRadius:16, overflow:"hidden", position:"relative", height:260, marginBottom:56, boxShadow:"0 12px 40px rgba(0,0,0,0.1)" }}>
-        <img src={TEAM_IMGS.team} alt="KM Technologies team" loading="lazy" style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 30%" }}/>
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,rgba(26,60,110,0.8) 0%,rgba(26,60,110,0.3) 60%,transparent 100%)" }}/>
-        <div style={{ position:"absolute", top:"50%", left:40, transform:"translateY(-50%)" }}>
-          <div style={{ color:"rgba(255,255,255,0.7)", fontSize:11, fontWeight:700, letterSpacing:"0.12em", textTransform:"uppercase", marginBottom:8 }}>Our Team</div>
-          <div style={{ color:"#fff", fontSize:24, fontWeight:800, fontFamily:"'Fraunces',serif", lineHeight:1.2 }}>Developers · Testers · Trainers</div>
+      {/* Story */}
+      <div className="xab-story">
+        <div className="xab-story-copy">
+          <span className="xeyebrow" data-reveal>Our story</span>
+          <SplitWords className="xtitle" parts={["Real experience,", { text: "shared generously.", className: "xgrad-text" }]}/>
+          <p className="xlead" data-reveal>
+            We started as developers building production systems for legal, HR and agriculture businesses. Along the way, we kept mentoring the juniors around us — and saw how much faster people grow when they learn from someone who builds every day.
+          </p>
+          <p className="xlead" data-reveal>
+            Today we do both: we build apps for businesses, and we guide students through final year projects, 1:1 mentoring and small group classes. The same senior team does both — no interns, no outsourcing.
+          </p>
         </div>
-      </div>
-
-      {/* Founder section */}
-      <div className="pg-founder-row">
-        <div className="pg-founder-card-wrap">
-          <div className="pg-founder-card">
-            <div style={{ position:"absolute", top:-30, right:-30, width:180, height:180, borderRadius:"50%", background:"rgba(249,115,22,0.1)", pointerEvents:"none" }}/>
-            <div style={{ position:"absolute", bottom:-40, left:-20, width:140, height:140, borderRadius:"50%", background:"rgba(14,165,233,0.08)", pointerEvents:"none" }}/>
-            <div style={{ display:"flex", alignItems:"center", gap:14, marginBottom:20 }}>
-              <div style={{ width:64, height:64, borderRadius:16, overflow:"hidden", border:"3px solid rgba(255,255,255,0.2)", flexShrink:0 }}>
-                <img src={logoImage} alt="KM Technologies" style={{ width:"100%", height:"100%", objectFit:"cover" }}/>
-              </div>
-              <div>
-                <div style={{ color:"#fff", fontSize:19, fontWeight:800, fontFamily:"'Fraunces',serif" }}>Khasim Meeravali</div>
-                <div style={{ color:"rgba(255,255,255,0.55)", fontSize:11, fontWeight:600, letterSpacing:"0.08em", textTransform:"uppercase", marginTop:3 }}>Founder & Lead Developer</div>
-              </div>
-            </div>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:10, marginBottom:20 }}>
-              {[["10+","Years Exp."],["500+","Students"],["15+","Team"],["3+","Domains"]].map(([n,l]) => (
-                <div key={l} style={{ background:"rgba(255,255,255,0.08)", borderRadius:10, padding:"11px 12px", backdropFilter:"blur(6px)" }}>
-                  <div style={{ color:"var(--accent)", fontSize:20, fontWeight:800, fontFamily:"'Fraunces',serif", lineHeight:1 }}>{n}</div>
-                  <div style={{ color:"rgba(255,255,255,0.5)", fontSize:9, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.07em", marginTop:3 }}>{l}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
-              {[["🏆","Top Performer 2025","var(--accent)"],["☁️","AZ-900","rgba(255,255,255,0.12)"]].map(([icon,text,bg]) => (
-                <span key={String(text)} style={{ display:"inline-flex", alignItems:"center", gap:5, background:String(bg), color:"#fff", fontSize:10, fontWeight:700, padding:"5px 10px", borderRadius:8 }}>{icon} {text}</span>
-              ))}
-            </div>
-            <div style={{ position:"absolute", bottom:-12, right:-12, background:"var(--surface)", borderRadius:10, padding:"8px 12px", boxShadow:"0 6px 20px rgba(0,0,0,0.12)", display:"flex", alignItems:"center", gap:6 }}>
-              <div style={{ width:7, height:7, borderRadius:"50%", background:"var(--success)", animation:"pulseDot 2s infinite" }}/>
-              <span style={{ fontSize:11, fontWeight:700, color:"var(--primary)" }}>Available for projects</span>
-            </div>
-          </div>
-        </div>
-        <div className="pg-founder-content">
-          <div className="pg-sec-eyebrow" style={{ marginBottom:12 }}>Meet the Founder</div>
-          <h2 style={{ fontFamily:"'Fraunces',serif", fontSize:28, fontWeight:800, color:"var(--primary)", marginBottom:14 }}>Enterprise experience that gets you real results</h2>
-          <p style={{ color:"var(--muted)", lineHeight:1.8, marginBottom:14 }}>KM Technologies is led by Khasim Meeravali — a Full Stack .NET Developer with hands-on enterprise experience building legal tech platforms, agri-commerce marketplaces and HR systems for real businesses.</p>
-          <p style={{ color:"var(--muted)", lineHeight:1.8, marginBottom:20 }}>Unlike agencies that assign junior interns, every client gets direct access to senior developers and testers who have solved these problems in production environments.</p>
-          {ACHIEVEMENTS.map(a => (
-            <div key={a} style={{ display:"flex", alignItems:"flex-start", gap:10, marginBottom:10 }}>
-              <CheckCircle2 size={15} strokeWidth={2.5} style={{ color:"var(--success)", flexShrink:0, marginTop:2 }}/>
-              <span style={{ fontSize:14, color:"var(--text)" }}>{a}</span>
-            </div>
+        <div className="xab-stack" data-stagger>
+          {WHAT_WE_DO.map((w, i) => (
+            <article key={w.title} className={`xab-do xtone-${w.tone}`} data-reveal="up" data-tilt="5" style={{ "--k": i } as React.CSSProperties}>
+              <span className="xab-do-ico">{w.icon}</span>
+              <div><h3>{w.title}</h3><p>{w.text}</p></div>
+              <span className="xab-do-num" aria-hidden="true">0{i + 1}</span>
+            </article>
           ))}
         </div>
       </div>
+
+      {/* Founder */}
+      <div className="xab-founder">
+        <div className="xab-founder-copy">
+          <span className="xeyebrow" data-reveal>Meet the founder</span>
+          <SplitWords className="xtitle" parts={["Enterprise experience,", { text: "real results.", className: "xgrad-text" }]}/>
+          <blockquote className="xab-quote" data-reveal>
+            <Quote size={22}/>
+            Every client gets direct access to senior developers and testers — and every student learns from people who have solved these problems in production.
+          </blockquote>
+          <p className="xlead" data-reveal>
+            KM Technologies is led by Khasim Meeravali, a Full Stack .NET developer with hands-on experience building legal tech platforms, agri-commerce marketplaces and HR systems for real businesses.
+          </p>
+        </div>
+        <ul className="xab-achieve xab-achieve-card" data-stagger aria-label="Highlights">
+          {ACHIEVEMENTS.map(a => <li key={a} data-reveal><span className="xcheck"><Check size={12} strokeWidth={3}/></span>{a}</li>)}
+        </ul>
+      </div>
+
+      {/* Visual banner */}
+      <figure className="xab-banner" data-scroll data-reveal="scale">
+        <img src={aboutVisual} alt="Illustrative visual of connected web, mobile and cloud software" loading="lazy" width="1200" height="675"/>
+        <figcaption>
+          <span>Our approach</span>
+          <b>Build · Mentor · Deliver</b>
+        </figcaption>
+      </figure>
 
       {/* Values */}
-      <div className="pg-section">
-        <h2 className="pg-section-title" style={{ textAlign:"center" }}>What we believe in</h2>
-        <div className="pg-values-grid">
-          {VALUES.map(v => (
-            <div key={v.title} className="pg-value-card">
-              <div className="pg-value-icon" style={{ background:`${v.color}15`, color:v.color }}>{v.icon}</div>
-              <div className="pg-value-title">{v.title}</div>
-              <div className="pg-value-desc">{v.desc}</div>
-            </div>
+      <div className="xab-values">
+        <header className="xhead xhead-center">
+          <span className="xeyebrow" data-reveal>What we believe in</span>
+          <SplitWords className="xtitle" parts={["Six promises", { text: "we keep.", className: "xgrad-text" }]}/>
+        </header>
+        <div className="xai-grid" data-stagger>
+          {VALUES.map((v, i) => (
+            <article key={v.title} className={`xcard xai-card xab-value xtone-${v.tone}`} data-reveal="up" data-tilt="5">
+              <div className="xcard-spot" aria-hidden="true"/>
+              <div className="xmentor-top">
+                <span className="xai-icon">{v.icon}</span>
+                <span className="xab-value-n">0{i + 1}</span>
+              </div>
+              <h3>{v.title}</h3>
+              <p>{v.desc}</p>
+            </article>
           ))}
         </div>
       </div>
 
-      <div className="pg-section" style={{ textAlign:"center" }}>
-        <h2 className="pg-section-title">Work with us</h2>
-        <p style={{ color:"var(--muted)", marginBottom:24 }}>Whether you need a product built or a team trained — let's talk.</p>
-        <button className="lp-btn-primary" style={{ margin:"0 auto" }} onClick={() => scrollToSection("#contact")}>
-          Get in Touch <ArrowRight size={16}/>
-        </button>
+      {/* CTA */}
+      <div className="xab-cta" data-reveal="scale" data-spot>
+        <div className="xcard-spot" aria-hidden="true"/>
+        <div>
+          <span className="xfooter-kicker"><span className="xchip-dot"/>Let's work together</span>
+          <h2>Have an app to build or <span className="xgrad-text">something to learn?</span></h2>
+        </div>
+        <div className="xfooter-cta-actions">
+          <button className="xbtn xbtn-primary xbtn-lg" data-magnetic onClick={() => open("meeting")}>Book a Free Call<ArrowRight size={17}/></button>
+          <a className="xbtn xbtn-lg xfooter-wa" data-magnetic href={`https://wa.me/${WA_NUMBER}?text=Hi, I'd like to know more about KM Technologies`} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={17}/>WhatsApp Us
+          </a>
+        </div>
       </div>
     </PageLayout>
   );

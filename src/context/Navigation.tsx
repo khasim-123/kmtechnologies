@@ -3,10 +3,10 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 export type Page =
   | "home"
   | "page-services"  | "page-training"  | "page-portfolio"
-  | "page-about"     | "page-pricing"   | "page-college"
-  | "page-students"  | "page-colleges"  | "page-clients"
-  | "page-skill-test"| "page-estimator" | "page-roi"    | "page-crm"
-  | "college" | "student" | "training" | "corporate" | "placement" | "admin"
+  | "page-about"     | "page-pricing"
+  | "page-students"  | "page-clients"   | "page-projects" | "page-mentoring" | "page-contact"
+  | "page-skill-test"| "page-estimator" | "page-crm"
+  | "student" | "training" | "corporate" | "placement" | "admin"
   | "student-portal" | "trainer-portal" | "admin-portal";
 
 interface NavCtx { page: Page; navigate: (to: Page) => void; }

@@ -1,102 +1,146 @@
-import { useRef, useEffect } from "react";
-import { ArrowRight, Star, ShieldCheck, Award, Zap } from "lucide-react";
-import { useParticleCanvas } from "../../hooks/useParticleCanvas";
-import { useTypewriter }     from "../../hooks/useTypewriter";
-import { useNavigation }     from "../../context/Navigation";
-import { useBooking }        from "../../components/BookingModal";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, CheckCircle2, GraduationCap, Phone, Video, Star } from "lucide-react";
+import { useBooking } from "../../components/BookingModal";
+import { Hero3D } from "../../components/fx/Hero3D";
+import { WA_NUMBER, PHONE_DISPLAY, PHONE_TEL } from "../../data";
+import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 
-const PHRASES = ["Web Applications","Mobile Apps","Training Programs","Enterprise Systems","AI Solutions"];
+const STACK = ["Android", "iOS", "React Native", "React", "Next.js", "Node.js", "ASP.NET Core", "Java", "Python", "Firebase", "SQL Server", "PostgreSQL", "REST APIs", "Play Store", "App Store", "Git & GitHub"];
+const PROOF = [{ n: "500+", l: "students trained & placed" }, { n: "10+", l: "years building software" }];
+const ROTATE = ["web apps", "Android apps", "iOS apps"];
+const AVATARS = [{ t: "S", c: "#2E8FE6" }, { t: "K", c: "#6B61FF" }, { t: "R", c: "#0B8FD0" }];
 
-function Counter({ to, suffix="", dur=1300 }: { to:number; suffix?:string; dur?:number }) {
-  const ref = useRef<HTMLSpanElement>(null);
+/** Headline word that cycles with a masked slide + blur. */
+function RotatingWord() {
+  const [i, setI] = useState(0);
   useEffect(() => {
-    const el = ref.current; if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent=to+suffix; return; }
-    const obs = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; obs.disconnect();
-      const s=performance.now();
-      const t=(n:number)=>{ const p=Math.min((n-s)/dur,1); el.textContent=Math.round((1-Math.pow(1-p,3))*to)+suffix; if(p<1)requestAnimationFrame(t); };
-      requestAnimationFrame(t);
-    },{threshold:.5});
-    obs.observe(el); return()=>obs.disconnect();
-  },[to,suffix,dur]);
-  return <span ref={ref}>0{suffix}</span>;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setI(n => (n + 1) % ROTATE.length), 2600);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <span className="xrot">
+      {ROTATE.map((w, k) => (
+        <span key={w} className={`xrot-w${k === i ? " is-on" : ""}${k === (i - 1 + ROTATE.length) % ROTATE.length ? " is-out" : ""}`}>
+          <span className="xgrad-text">{w}</span>
+          <svg className="xrot-swoosh" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 140 3, 297 9"/></svg>
+        </span>
+      ))}
+    </span>
+  );
 }
 
 export function LandingHero() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useParticleCanvas(canvasRef);
-  const { text } = useTypewriter(PHRASES, 72, 2200);
-  const { navigate } = useNavigation();
   const { open } = useBooking();
+  const heroRef = useRef<HTMLElement>(null);
+
+  // Pointer parallax for the floating glass cards (CSS reads --px / --py in -1…1).
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return;
+    let raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      el.style.setProperty("--px", cx.toFixed(3)); el.style.setProperty("--py", cy.toFixed(3));
+      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      tx = (e.clientX / window.innerWidth) * 2 - 1; ty = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", onMove); };
+  }, []);
 
   return (
-    <section className="hero2">
-      <canvas ref={canvasRef} className="hero2-canvas" aria-hidden="true"/>
-      <div className="hero2-mesh" aria-hidden="true">
-        <div className="hero2-orb hero2-orb-a"/><div className="hero2-orb hero2-orb-b"/><div className="hero2-orb hero2-orb-c"/>
-        <div className="hero2-grid"/>
+    <section className="xhero" ref={heroRef} aria-labelledby="hero-title">
+      <div className="xhero-bg" aria-hidden="true">
+        <div className="xhero-grid"/>
+        <div className="xhero-spot"/>
+        <div className="xblob xblob-a"/><div className="xblob xblob-b"/><div className="xblob xblob-c"/>
       </div>
 
-      <div className="hero2-inner">
-        <button className="hero2-chip" onClick={() => open("demo")}>
-          <span className="hero2-chip-dot"/>
-          New batch starting June 10 · Only 6 seats left
-          <ArrowRight size={13} strokeWidth={2.5}/>
-        </button>
-
-        <h1 className="hero2-h1">
-          We build{" "}<span className="hero2-gradient">{text}<span className="hero2-cursor">|</span></span>
-          <br/>that power your growth.
-        </h1>
-
-        <p className="hero2-sub">
-          KM Technologies delivers enterprise-grade software and professional tech training
-          from Hyderabad — trusted by 500+ students and businesses across India.
-        </p>
-
-        <div className="hero2-ctas">
-          <button className="hero2-btn-primary" onClick={() => open("demo")}>
-            Book Free Demo <ArrowRight size={16}/>
+      <div className="xhero-inner">
+        <div className="xhero-copy">
+          <button className="xchip xhero-in" style={{ "--d": ".05s" } as React.CSSProperties} onClick={() => open("meeting")}>
+            <span className="xchip-dot"/>Apps · Final year projects · 1:1 mentoring<ArrowRight size={13}/>
           </button>
-          <button className="hero2-btn-ghost" onClick={() => navigate("page-services")}>
-            View Our Work
-          </button>
-          <button className="hero2-btn-outline" onClick={() => open("quote")}>
-            Get a Quote
-          </button>
+          <h1 id="hero-title" className="xsplit is-instant xhero-title" aria-label="We build web, Android and iOS apps and mentor developers." style={{ "--d": ".12s" } as React.CSSProperties}>
+            <span className="xw" aria-hidden="true"><span className="xw-in" style={{ "--i": 0 } as React.CSSProperties}>We build</span></span>{" "}
+            <span className="xw xw-rot" aria-hidden="true"><span className="xw-in" style={{ "--i": 1 } as React.CSSProperties}><RotatingWord/></span></span>
+            <br/>
+            <span className="xw" aria-hidden="true"><span className="xw-in" style={{ "--i": 2 } as React.CSSProperties}>and mentor</span></span>{" "}
+            <span className="xw" aria-hidden="true"><span className="xw-in" style={{ "--i": 3 } as React.CSSProperties}>developers.</span></span>
+          </h1>
+          <p className="xhero-sub xhero-in" style={{ "--d": ".55s" } as React.CSSProperties}>
+            Android, iOS and web apps for businesses. Final year project support, 1:1 mentoring and group classes for students — from one senior team in Hyderabad.
+          </p>
+          <div className="xhero-ctas xhero-in" style={{ "--d": ".7s" } as React.CSSProperties}>
+            <button className="xbtn xbtn-primary xbtn-lg" data-magnetic onClick={() => open("meeting")}>
+              <span>Get a Free Consultation</span><ArrowRight size={17}/>
+            </button>
+            <a className="xbtn xbtn-ghost xbtn-lg xhero-wa" data-magnetic href={`https://wa.me/${WA_NUMBER}?text=Hi, I%27d%20like%20to%20know%20more%20about%20KM%20Technologies`} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon size={17}/>WhatsApp Us
+            </a>
+          </div>
+          <a className="xhero-call xhero-in" href={`tel:${PHONE_TEL}`} style={{ "--d": ".8s" } as React.CSSProperties}>
+            <span className="xhero-call-ico"><Phone size={14}/></span>Or call us directly: <b>{PHONE_DISPLAY}</b>
+          </a>
+          <div className="xhero-proofrow xhero-in" style={{ "--d": ".92s" } as React.CSSProperties}>
+            <div className="xhero-rating">
+              <span className="xavatars" aria-hidden="true">
+                {AVATARS.map(a => <span key={a.t} style={{ background: a.c }}>{a.t}</span>)}
+                <span className="xavatars-more">+</span>
+              </span>
+              <span>
+                <span className="xstars" aria-label="Rated 4.9 out of 5">{[0, 1, 2, 3, 4].map(k => <Star key={k} size={13} fill="currentColor"/>)}<b>4.9</b></span>
+                <small>from 200+ student reviews</small>
+              </span>
+            </div>
+            <dl className="xhero-stats">
+              {PROOF.map(p => <div key={p.l}><dt>{p.n}</dt><dd>{p.l}</dd></div>)}
+            </dl>
+          </div>
         </div>
 
-        <div className="hero2-proof">
-          <div className="hero2-stars">
-            {[0,1,2,3,4].map(i => <Star key={i} size={13} fill="#F97316" color="#F97316"/>)}
-            <span>4.9/5 · 200+ reviews</span>
+        <div className="xhero-stage">
+          <div className="xhero-rays" aria-hidden="true"/>
+          <Hero3D/>
+          <div className="xfloat xfloat-d xcode" aria-hidden="true">
+            <div className="xcode-bar"><i/><i/><i/><span>App.tsx</span></div>
+            <code>
+              <span className="xcode-line" style={{ "--n": 0, "--w": "19ch" } as React.CSSProperties}><em>const</em> app = <u>build</u>{"({"}</span>
+              <span className="xcode-line" style={{ "--n": 1, "--w": "32ch" } as React.CSSProperties}>{"  "}platforms: [<s>"android"</s>, <s>"ios"</s>],</span>
+              <span className="xcode-line" style={{ "--n": 2, "--w": "15ch" } as React.CSSProperties}>{"  "}mentor: <em>true</em>,</span>
+              <span className="xcode-line xcode-last" style={{ "--n": 3, "--w": "3ch" } as React.CSSProperties}>{"});"}</span>
+            </code>
           </div>
-          <span className="hero2-proof-div"/>
-          {[
-            [<ShieldCheck size={12}/>, "NDA on every project"],
-            [<Award size={12}/>, "Top Performer 2025"],
-            [<Zap size={12}/>, "AZ-900 Certified"],
-          ].map(([icon, text]) => (
-            <span key={String(text)} className="hero2-badge">{icon as React.ReactNode}<span>{text as string}</span></span>
+          <div className="xfloat xfloat-a" aria-hidden="true">
+            <div className="xfloat-head"><span className="xfloat-ico"><Video size={14}/></span>1:1 Mentor session<span className="xlive">live</span></div>
+            <div className="xfloat-msg">How should I structure my app’s API?</div>
+            <div className="xfloat-reply"><span className="xtyping"><i/><i/><i/></span><span className="xfloat-ans">Mentor is <b>sharing screen</b></span></div>
+          </div>
+          <div className="xfloat xfloat-b" aria-hidden="true">
+            <div className="xfloat-head"><span className="xfloat-ico xok"><CheckCircle2 size={14}/></span>Play Store · App Store</div>
+            <div className="xbar"><span/></div>
+            <div className="xfloat-meta"><span>Release approved</span><span>v1.0.0</span></div>
+          </div>
+          <div className="xfloat xfloat-c" aria-hidden="true">
+            <svg viewBox="0 0 44 44" className="xring"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18" className="xring-val"/></svg>
+            <div><div className="xfloat-big">Project ready</div><div className="xfloat-meta"><GraduationCap size={12}/> Code · report · viva prep</div></div>
+          </div>
+        </div>
+      </div>
+
+
+      <div className="xmarquee" aria-label="Technologies we work with">
+        <div className="xmarquee-track">
+          {[0, 1].map(dup => (
+            <ul key={dup} aria-hidden={dup === 1 ? true : undefined}>
+              {STACK.map(s => <li key={s}>{s}</li>)}
+            </ul>
           ))}
         </div>
-      </div>
-
-      <div className="hero2-stats">
-        {[
-          [<Counter to={500} suffix="+"/>, "Students Placed"],
-          [<Counter to={10}  suffix="+"/>, "Years Experience"],
-          [<Counter to={15}  suffix="+"/>, "Team Members"],
-          [<Counter to={20}  suffix="+"/>, "College Partners"],
-          [<Counter to={3}   suffix="+"/>, "Enterprise Domains"],
-        ].map(([num, label], i) => (
-          <div key={i} className="hero2-stat">
-            {i>0 && <span className="hero2-stat-div"/>}
-            <span className="hero2-stat-num">{num}</span>
-            <span className="hero2-stat-label">{label}</span>
-          </div>
-        ))}
       </div>
     </section>
   );

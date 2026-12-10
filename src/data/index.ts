@@ -1,4 +1,6 @@
-export const WA_NUMBER = "919346819082";
+export const WA_NUMBER = "917815855787";
+export const PHONE_DISPLAY = "+91 78158 55787";
+export const PHONE_TEL = "+917815855787";
 export const NEXT_BATCH_DATE = "June 10";
 export const SEATS_LEFT = 6;
 

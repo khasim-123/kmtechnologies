@@ -1,108 +1,119 @@
-import { useState, useEffect, useRef } from "react";
-import { Menu, X, Sun, Moon, ArrowRight, GraduationCap, Building2, Briefcase, Code2, BookOpen } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Menu, X, ArrowRight, Smartphone, GraduationCap, UserRound, BookOpen, Home, Info, Mail } from "lucide-react";
 import logoImage     from "../assets/logo.png";
 import { WA_NUMBER } from "../data";
-import { useTheme }  from "../hooks/useTheme";
 import { useNavigation, type Page } from "../context/Navigation";
 import { useBooking } from "./BookingModal";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
-const LINKS: { label: string; page: Page; icon: React.ReactNode; sub: string }[] = [
-  { label:"Students",  page:"page-students", icon:<GraduationCap size={16}/>, sub:"Courses & career paths" },
-  { label:"Colleges",  page:"page-colleges", icon:<Building2 size={16}/>,     sub:"Workshops & placement drives" },
-  { label:"Services",  page:"page-services", icon:<Code2 size={16}/>,         sub:"Web, mobile & enterprise" },
-  { label:"Portfolio", page:"page-portfolio",icon:<Briefcase size={16}/>,     sub:"Projects & case studies" },
-  { label:"Training",  page:"page-training", icon:<BookOpen size={16}/>,      sub:"All 24 courses" },
+const LINKS: { label: string; page: Page; icon: React.ReactNode; sub: string; target?: string; desktop?: boolean }[] = [
+  { label:"Home", page:"home", icon:<Home size={18}/>, sub:"KM Technologies", desktop:false },
+  { label:"App Development", page:"page-services", icon:<Smartphone size={18}/>, sub:"Web, Android & iOS apps" },
+  { label:"Final Year Projects", page:"page-projects", icon:<GraduationCap size={18}/>, sub:"Idea to viva, with guidance" },
+  { label:"Mentoring", page:"page-mentoring", icon:<UserRound size={18}/>, sub:"1:1, group classes & coaching" },
+  { label:"Courses", page:"page-training", icon:<BookOpen size={18}/>, sub:"Software development courses" },
+  { label:"About", page:"page-about", icon:<Info size={18}/>, sub:"Our team and approach" },
+  { label:"Contact", page:"page-contact", icon:<Mail size={18}/>, sub:"Start a conversation" },
 ];
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen]         = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const btnRef  = useRef<HTMLButtonElement>(null);
-  const { dark, toggle } = useTheme();
+  const menuRef  = useRef<HTMLDivElement>(null);
+  const btnRef   = useRef<HTMLButtonElement>(null);
+  const listRef  = useRef<HTMLUListElement>(null);
+  const pillRef  = useRef<HTMLSpanElement>(null);
   const { page, navigate } = useNavigation();
   const { open: openModal } = useBooking();
 
+  // Compact style once the page is scrolled; the bar always stays visible.
   useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 48);
+    const h = () => setScrolled(window.scrollY > 24);
+    h();
     window.addEventListener("scroll", h, { passive:true });
     return () => window.removeEventListener("scroll", h);
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle("x-menu-open", open);
     if (!open) return;
     menuRef.current?.querySelector<HTMLElement>("button")?.focus();
     const k = (e: KeyboardEvent) => { if (e.key==="Escape") { setOpen(false); btnRef.current?.focus(); } };
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    return () => { window.removeEventListener("keydown", k); document.documentElement.classList.remove("x-menu-open"); };
   }, [open]);
 
-  const go = (p: Page) => { setOpen(false); navigate(p); window.scrollTo({top:0}); };
+  // Sliding hover indicator
+  const movePill = useCallback((el: HTMLElement | null) => {
+    const pill = pillRef.current, list = listRef.current;
+    if (!pill || !list) return;
+    if (!el) { pill.style.opacity = "0"; return; }
+    const r = el.getBoundingClientRect(), lr = list.getBoundingClientRect();
+    pill.style.opacity = "1";
+    pill.style.width = `${r.width}px`;
+    pill.style.transform = `translateX(${r.left - lr.left}px)`;
+  }, []);
+  const toActive = useCallback(() => movePill(listRef.current?.querySelector<HTMLElement>(".xnav-link.is-active") ?? null), [movePill]);
+  useEffect(() => { const id = requestAnimationFrame(toActive); window.addEventListener("resize", toActive); return () => { cancelAnimationFrame(id); window.removeEventListener("resize", toActive); }; }, [page, toActive]);
+
+  const go = (p: Page, target?: string) => {
+    setOpen(false); navigate(p);
+    if (target) window.setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior:"smooth", block:"start" }), 80);
+  };
+  const isActive = (l: typeof LINKS[number]) => page === l.page && !l.target && l.page !== "home";
 
   return (
     <>
-      <nav className={`nav3${scrolled?" nav3-scrolled":""}`} aria-label="Main navigation">
-        <div className="nav3-inner">
-          {/* Logo */}
-          <button className="nav3-logo" onClick={() => { navigate("home"); window.scrollTo({top:0}); }} aria-label="Home">
-            <div className="nav3-logo-mark"><img src={logoImage} alt="KM Technologies" style={{ width:"100%",height:"100%",objectFit:"cover" }}/></div>
-            <div>
-              <div className="nav3-logo-name">KM Technologies</div>
-              <div className="nav3-logo-tag">Build · Train · Deliver</div>
-            </div>
+      <header className={`xnav${scrolled ? " is-scrolled" : ""}`}>
+        <nav className="xnav-bar" aria-label="Main navigation">
+          <button className="xnav-logo" onClick={() => { go("home"); window.scrollTo({ top:0 }); }} aria-label="KM Technologies — home">
+            <span className="xnav-logo-mark"><img src={logoImage} alt=""/></span>
+            <span className="xnav-logo-text">
+              <span className="xnav-logo-name">KM Technologies</span>
+              <span className="xnav-logo-tag">Build · Mentor · Deliver</span>
+            </span>
           </button>
 
-          {/* Desktop links */}
-          <ul className="nav3-links">
-            {LINKS.map(l => (
+          <ul className="xnav-links" ref={listRef} onMouseLeave={toActive}>
+            <span className="xnav-pill" ref={pillRef} aria-hidden="true"/>
+            {LINKS.filter(l => l.desktop !== false).map(l => (
               <li key={l.label}>
-                <button className={`nav3-link${page===l.page?" nav3-link-active":""}`} onClick={() => go(l.page)}>
+                <button className={`xnav-link${isActive(l) ? " is-active" : ""}`} aria-current={isActive(l) ? "page" : undefined}
+                        onMouseEnter={e => movePill(e.currentTarget)} onFocus={e => movePill(e.currentTarget)} onClick={() => go(l.page, l.target)}>
                   {l.label}
                 </button>
               </li>
             ))}
           </ul>
 
-          {/* Right — theme toggle + single CTA */}
-          <div className="nav3-right">
-            <button className="nav3-theme" onClick={toggle} aria-label={dark?"Light mode":"Dark mode"}>
-              {dark ? <Sun size={16}/> : <Moon size={16}/>}
+          <div className="xnav-right">
+            <button className="xbtn xbtn-primary xbtn-sm xnav-cta" data-magnetic onClick={() => openModal("meeting")}>
+              <span>Free Consultation</span><ArrowRight size={14}/>
             </button>
-            <button className="nav3-cta" onClick={() => openModal("demo")}>
-              Book Free Demo <ArrowRight size={14}/>
-            </button>
-          </div>
-
-          {/* Mobile */}
-          <div className="nav3-mobile-right">
-            <button className="nav3-theme" onClick={toggle} aria-label="Toggle theme">{dark?<Sun size={16}/>:<Moon size={16}/>}</button>
-            <button ref={btnRef} className="nav3-hamburger" onClick={()=>setOpen(o=>!o)} aria-label="Menu" aria-expanded={open} aria-controls="nav3-menu">
+            <button ref={btnRef} className={`xnav-burger${open ? " is-open" : ""}`} onClick={() => setOpen(o => !o)}
+                    aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="xnav-menu">
               {open ? <X size={20}/> : <Menu size={20}/>}
             </button>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Mobile menu */}
-      <div id="nav3-menu" ref={menuRef} className={`nav3-mobile-menu${open?" open":""}`} aria-hidden={!open}>
-        {LINKS.map(l => (
-          <button key={l.label} className={`nav3-mobile-link${page===l.page?" active":""}`} tabIndex={open?0:-1} onClick={()=>go(l.page)}>
-            <div className="nav3-ml-icon">{l.icon}</div>
-            <div>
-              <div className="nav3-ml-label">{l.label}</div>
-              <div className="nav3-ml-sub">{l.sub}</div>
-            </div>
-            <ArrowRight size={14} style={{ marginLeft:"auto", color:"var(--muted)" }}/>
-          </button>
-        ))}
-        <div className="nav3-mobile-ctas">
-          <button className="nav3-cta" style={{ flex:1, justifyContent:"center" }} onClick={()=>{openModal("demo");setOpen(false);}}>
-            Book Free Demo
-          </button>
+      <div id="xnav-menu" ref={menuRef} className={`xnav-menu${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open}>
+        <div className="xnav-menu-glow" aria-hidden="true"/>
+        <div className="xnav-menu-list">
+          {LINKS.map((l, i) => (
+            <button key={l.label} style={{ "--i": i } as React.CSSProperties}
+                    className={`xnav-mlink${isActive(l) ? " is-active" : ""}`} onClick={() => go(l.page, l.target)}>
+              <span className="xnav-mlink-icon">{l.icon}</span>
+              <span className="xnav-mlink-text"><span className="xnav-mlink-label">{l.label}</span><span className="xnav-mlink-sub">{l.sub}</span></span>
+              <ArrowRight size={16} className="xnav-mlink-arrow"/>
+            </button>
+          ))}
         </div>
-        <a href={`https://wa.me/${WA_NUMBER}?text=Hi`} target="_blank" rel="noopener noreferrer" className="nav3-wa-link">
-          💬 Chat on WhatsApp
-        </a>
+        <div className="xnav-menu-ctas" style={{ "--i": LINKS.length } as React.CSSProperties}>
+          <button className="xbtn xbtn-primary" onClick={() => { openModal("meeting"); setOpen(false); }}>Get a Free Consultation <ArrowRight size={16}/></button>
+          <a className="xbtn xbtn-ghost" href={`https://wa.me/${WA_NUMBER}?text=Hi`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16}/> Chat on WhatsApp</a>
+        </div>
       </div>
     </>
   );

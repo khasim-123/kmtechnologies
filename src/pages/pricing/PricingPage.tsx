@@ -3,6 +3,7 @@ import { CheckCircle2, ArrowRight, Zap, Shield, Clock, Users } from "lucide-reac
 import { PageLayout } from "../PageLayout";
 import { scrollToSection } from "../../utils";
 import { useNavigation } from "../../context/Navigation";
+import { useBooking } from "../../components/BookingModal";
 
 type Mode = "services" | "training";
 
@@ -48,29 +49,31 @@ const TRAINING_PLANS = [
 
 const FAQS = [
   ["How do you determine the project price?", "Every project is different in scope and complexity. After a free 30-minute consultation, we send a detailed written estimate with timeline and cost breakdown. No hidden charges."],
-  ["Is there a discount for colleges?", "Yes. We offer special rates for college batch training and workshop packages. Contact us for a custom college pricing proposal."],
+  ["How is final year project support priced?", "It depends on the project domain and how much guidance you need. Share your branch, idea and deadline on WhatsApp and we will send a clear quote — no hidden charges."],
+  ["Is 1:1 mentorship priced differently from group classes?", "Yes. 1:1 mentorship is planned around your goals and schedule, so it is quoted per plan. Group classes have fixed per-course fees with EMI available."],
   ["Can I pay in instalments?", "Yes — for training courses we offer EMI from ₹2,500/month at 0% interest. For development projects, we work on milestone-based payment structures."],
   ["What if I'm not happy with the project?", "We do weekly demos so you see progress at every step. If something doesn't meet the agreed spec, we fix it free of charge within the support period."],
-  ["Do you offer a free demo class?", "Yes — 100% free, no conditions. Attend, ask questions, decide if it's right for you. No payment until you enrol."],
+  ["Do you offer a free demo session?", "Yes — 100% free, no conditions. Attend, ask questions, decide if it's right for you. No payment until you enrol."],
 ];
 
 export function PricingPage() {
   const [mode, setMode] = useState<Mode>("services");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const { navigate } = useNavigation();
+  const { open } = useBooking();
 
   return (
     <PageLayout
       badge="Pricing"
       title="Simple, honest pricing."
-      subtitle="No hidden fees. No retainer traps. Development projects get a custom quote after a free consultation. Training has clear per-course fees with EMI available."
+      subtitle="No hidden fees. No retainer traps. Development projects get a custom quote after a free consultation. Courses and group classes have clear fees with EMI available."
       gradient="linear-gradient(135deg,#1A3C6E 0%,#0a2347 55%,#0f2a52 100%)"
       eyebrow="Pricing"
     >
       {/* Toggle */}
       <div className="pg-pricing-toggle">
-        <button className={`pg-toggle-btn${mode==="services"?" active":""}`} onClick={() => setMode("services")}>Development Services</button>
-        <button className={`pg-toggle-btn${mode==="training"?" active":""}`} onClick={() => setMode("training")}>Training Courses</button>
+        <button className={`pg-toggle-btn${mode==="services"?" active":""}`} onClick={() => setMode("services")}>App Development</button>
+        <button className={`pg-toggle-btn${mode==="training"?" active":""}`} onClick={() => setMode("training")}>Courses & Mentoring</button>
       </div>
 
       {mode === "services" && (
@@ -88,7 +91,7 @@ export function PricingPage() {
                     <li key={f}><CheckCircle2 size={14} strokeWidth={2.5} style={{ color:"var(--success)", flexShrink:0 }}/>{f}</li>
                   ))}
                 </ul>
-                <button className={`pg-price-btn${plan.highlight?" primary":"outline"}`} onClick={() => scrollToSection("#contact")}>
+                <button className={`pg-price-btn${plan.highlight?" primary":" outline"}`} onClick={() => scrollToSection("#contact")}>
                   Get a Free Quote <ArrowRight size={14}/>
                 </button>
               </div>
@@ -99,7 +102,7 @@ export function PricingPage() {
               [<Shield size={16}/>, "NDA on every project"],
               [<Users size={16}/>, "Dedicated QA tester"],
               [<Clock size={16}/>, "Weekly progress demos"],
-              [<Zap size={16}/>,   "Azure cloud deployment"],
+              [<Zap size={16}/>,   "Store publishing & hosting"],
             ].map(([icon, text]) => (
               <div key={String(text)} className="pg-included-item">{icon}<span>{text}</span></div>
             ))}
@@ -139,7 +142,7 @@ export function PricingPage() {
                 <div className="pg-demo-title">Attend one free demo class first.</div>
                 <div className="pg-demo-sub">No payment required. Experience the teaching quality before you commit.</div>
               </div>
-              <button className="lp-btn-primary" onClick={() => { navigate("home"); setTimeout(() => scrollToSection("#demo"), 400); }}>
+              <button className="lp-btn-primary" onClick={() => open("demo")}>
                 Book Free Demo <ArrowRight size={14}/>
               </button>
             </div>

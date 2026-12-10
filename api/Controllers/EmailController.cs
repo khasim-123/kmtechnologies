@@ -80,8 +80,8 @@ public class EmailController(IEmailService email) : ControllerBase
                 "We received your message — KM Technologies will reply within 24 hours",
                 $"""
                 <h1>Thank you, {req.Name}!</h1>
-                <p>We've received your message and will reply within <strong>24 hours</strong>. For urgent queries, WhatsApp us directly at +91 93468 19082.</p>
-                <a href='https://wa.me/919346819082?text=Hi, I just submitted a contact form' class='btn'>Chat on WhatsApp →</a>
+                <p>We've received your message and will reply within <strong>24 hours</strong>. For urgent queries, WhatsApp us directly at +91 78158 55787.</p>
+                <a href='https://wa.me/917815855787?text=Hi, I just submitted a contact form' class='btn'>Chat on WhatsApp →</a>
                 """
             );
         }

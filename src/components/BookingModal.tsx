@@ -10,8 +10,8 @@ const Ctx = createContext<BookingCtx>({ open: () => {} });
 
 export function useBooking() { return useContext(Ctx); }
 
-const COURSES = [".NET Full Stack","Python Full Stack","Java Full Stack","Go Programming","Data Science","Machine Learning","DevOps & CI/CD","Cyber Security","Other"];
-const SERVICES = ["Web Application","Mobile App","Enterprise System","AI / ML Solution","Cloud Migration","Full Stack Development","Other"];
+const COURSES = [".NET Full Stack","Python Full Stack","Java Full Stack","Go Programming","JavaScript & Node.js","C / C++ Programming","Data Structures & Algorithms","DBMS & SQL","1:1 Mentorship","Software Coaching","Other"];
+const SERVICES = ["Web Application","Android App","iOS App","Android + iOS App","Final Year Project","1:1 Mentorship","Group Classes","Software Coaching","Other"];
 const BATCHES = ["Weekday — Mon–Fri · 7 AM or 7 PM","Weekend — Sat–Sun · 9 AM or 2 PM","Online — Zoom · Flexible timing"];
 
 export function BookingProvider({ children }: { children: ReactNode }) {
@@ -58,7 +58,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const config = {
     demo:    { icon:<Calendar size={20}/>,    color:"#1A3C6E", bg:"#EFF6FF", title:"Book Your Free Demo Class", sub:"Experience our teaching quality before you commit. No payment, no pressure — just a live class.", options: COURSES },
-    meeting: { icon:<MessageSquare size={20}/>,color:"#7C3AED", bg:"#F5F3FF", title:"Schedule a Free Consultation", sub:"30-minute call to discuss your project, requirements or training needs.", options: SERVICES },
+    meeting: { icon:<MessageSquare size={20}/>,color:"#7C3AED", bg:"#F5F3FF", title:"Schedule a Free Consultation", sub:"A free call to discuss your app, your final year project or what you want to learn.", options: SERVICES },
     quote:   { icon:<Phone size={20}/>,       color:"#B45309", bg:"#FFF7ED", title:"Request a Project Quote",   sub:"Tell us what you're building and we'll send a detailed estimate within 24 hours.", options: SERVICES },
   };
   const cfg = type ? config[type] : null;

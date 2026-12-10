@@ -89,7 +89,7 @@ public class EmailService(IConfiguration config, ILogger<EmailService> logger) :
             <div class="body">{content}</div>
             <div class="footer">
               KM Technologies · Hyderabad, Telangana<br/>
-              <a href="tel:+919346819082">+91 9346819082</a> ·
+              <a href="tel:+917815855787">+91 78158 55787</a> ·
               <a href="mailto:kmtechnologies.business@outlook.com">kmtechnologies.business@outlook.com</a><br/><br/>
               You received this email because you interacted with KM Technologies website.
             </div>
