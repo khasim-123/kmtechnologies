@@ -19,6 +19,9 @@ func openDB(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	if err != nil {
 		return nil, err
 	}
+	// Neon's connection strings add channel_binding=require; this pgx version doesn't support it and
+	// would send it to the server as an unknown setting. The connection is still TLS (sslmode=require).
+	delete(cfg.ConnConfig.RuntimeParams, "channel_binding")
 	// Dates like "today" and "this month" follow Indian time.
 	cfg.ConnConfig.RuntimeParams["timezone"] = "Asia/Kolkata"
 	// No server-side prepared statements, so it also works through Supabase's transaction pooler.
