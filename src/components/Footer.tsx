@@ -1,6 +1,7 @@
 import { ArrowUpRight, ArrowUp, ArrowRight, Phone, Mail, MapPin, Smartphone, GraduationCap, Building } from "lucide-react";
 import logoImage from "../assets/logo.png";
 import { useNavigation, type Page } from "../context/Navigation";
+import { linkProps } from "../data/routes";
 import { useBooking } from "./BookingModal";
 import { WA_NUMBER, PHONE_DISPLAY, PHONE_TEL } from "../data";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -61,9 +62,9 @@ export function Footer() {
               <div className="xfooter-col" key={group.title} data-reveal="up">
                 <h4><span>{group.icon}</span>{group.title}</h4>
                 {group.links.map(link => (
-                  <button key={link.label} onClick={() => go(link.page, link.anchor)}>
-                    <i aria-hidden="true"/>{link.label}
-                  </button>
+                  link.page
+                    ? <a key={link.label} {...linkProps(link.page, () => go(link.page, link.anchor))}><i aria-hidden="true"/>{link.label}</a>
+                    : <button key={link.label} onClick={() => go(link.page, link.anchor)}><i aria-hidden="true"/>{link.label}</button>
                 ))}
               </div>
             ))}

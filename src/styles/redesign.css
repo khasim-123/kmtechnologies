@@ -1131,11 +1131,11 @@ footer.xfooter { position: relative; overflow: hidden; isolation: isolate; paddi
 .xfooter-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .xfooter-col h4 { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; font: 700 14px var(--font-display); letter-spacing: -.01em; color: #fff; }
 .xfooter-col h4 span { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; color: #6CC8FF; background: rgba(108, 200, 255, .12); }
-.xfooter-col button { position: relative; display: flex; align-items: center; gap: 0; padding: 0; margin: 0 0 13px; border: 0; background: none; cursor: pointer; text-align: left;
+.xfooter-col button, .xfooter-col a { position: relative; display: flex; align-items: center; gap: 0; padding: 0; margin: 0 0 13px; border: 0; background: none; cursor: pointer; text-align: left;
   font: 500 14px var(--font-body); color: rgba(255, 255, 255, .62); transition: color .3s, gap .4s var(--ease-out); }
-.xfooter-col button i { width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #2EB0F5, #8B7BFF); transition: width .4s var(--ease-out), margin .4s var(--ease-out); }
-.xfooter-col button:hover { color: #fff; }
-.xfooter-col button:hover i { width: 14px; margin-right: 8px; }
+.xfooter-col button i, .xfooter-col a i { width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #2EB0F5, #8B7BFF); transition: width .4s var(--ease-out), margin .4s var(--ease-out); }
+.xfooter-col button:hover, .xfooter-col a:hover { color: #fff; }
+.xfooter-col button:hover i, .xfooter-col a:hover i { width: 14px; margin-right: 8px; }
 
 /* Wordmark */
 .xfooter-word { position: relative; overflow: hidden; font: 800 clamp(22px, 6.3vw, 88px)/1 var(--font-display); letter-spacing: -.05em; text-align: center; white-space: nowrap; user-select: none;
@@ -1918,3 +1918,8 @@ footer.xfooter { position: relative; overflow: hidden; isolation: isolate; paddi
   .xm-batches > h2 { margin-bottom: 20px; }
 }
 @media (max-width: 760px) { .xm-batches > .xm-batch-list { grid-template-columns: 1fr; } }
+
+/* Nav and footer links are real <a href> elements (crawlable); keep the button look. */
+a.xnav-logo, a.xnav-link, a.xnav-mlink, .xfooter-col a { text-decoration: none; }
+a.xnav-link { display: inline-block; }
+a.xnav-logo { color: inherit; }

@@ -3,6 +3,7 @@ import { Menu, X, ArrowRight, Smartphone, GraduationCap, UserRound, BookOpen, Ho
 import logoImage     from "../assets/logo.png";
 import { WA_NUMBER } from "../data";
 import { useNavigation, type Page } from "../context/Navigation";
+import { linkProps } from "../data/routes";
 import { useBooking } from "./BookingModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -37,7 +38,7 @@ export function Nav() {
   useEffect(() => {
     document.documentElement.classList.toggle("x-menu-open", open);
     if (!open) return;
-    menuRef.current?.querySelector<HTMLElement>("button")?.focus();
+    menuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     const k = (e: KeyboardEvent) => { if (e.key==="Escape") { setOpen(false); btnRef.current?.focus(); } };
     window.addEventListener("keydown", k);
     return () => { window.removeEventListener("keydown", k); document.documentElement.classList.remove("x-menu-open"); };
@@ -66,22 +67,22 @@ export function Nav() {
     <>
       <header className={`xnav${scrolled ? " is-scrolled" : ""}`}>
         <nav className="xnav-bar" aria-label="Main navigation">
-          <button className="xnav-logo" onClick={() => { go("home"); window.scrollTo({ top:0 }); }} aria-label="KM Technologies — home">
+          <a className="xnav-logo" {...linkProps("home", () => { go("home"); window.scrollTo({ top:0 }); })} aria-label="KM Technologies — home">
             <span className="xnav-logo-mark"><img src={logoImage} alt=""/></span>
             <span className="xnav-logo-text">
               <span className="xnav-logo-name">KM Technologies</span>
               <span className="xnav-logo-tag">Build · Mentor · Deliver</span>
             </span>
-          </button>
+          </a>
 
           <ul className="xnav-links" ref={listRef} onMouseLeave={toActive}>
             <span className="xnav-pill" ref={pillRef} aria-hidden="true"/>
             {LINKS.filter(l => l.desktop !== false).map(l => (
               <li key={l.label}>
-                <button className={`xnav-link${isActive(l) ? " is-active" : ""}`} aria-current={isActive(l) ? "page" : undefined}
-                        onMouseEnter={e => movePill(e.currentTarget)} onFocus={e => movePill(e.currentTarget)} onClick={() => go(l.page, l.target)}>
+                <a className={`xnav-link${isActive(l) ? " is-active" : ""}`} aria-current={isActive(l) ? "page" : undefined}
+                   onMouseEnter={e => movePill(e.currentTarget)} onFocus={e => movePill(e.currentTarget)} {...linkProps(l.page, () => go(l.page, l.target))}>
                   {l.label}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -102,12 +103,12 @@ export function Nav() {
         <div className="xnav-menu-glow" aria-hidden="true"/>
         <div className="xnav-menu-list">
           {LINKS.map((l, i) => (
-            <button key={l.label} style={{ "--i": i } as React.CSSProperties}
-                    className={`xnav-mlink${isActive(l) ? " is-active" : ""}`} onClick={() => go(l.page, l.target)}>
+            <a key={l.label} style={{ "--i": i } as React.CSSProperties}
+               className={`xnav-mlink${isActive(l) ? " is-active" : ""}`} {...linkProps(l.page, () => go(l.page, l.target))}>
               <span className="xnav-mlink-icon">{l.icon}</span>
               <span className="xnav-mlink-text"><span className="xnav-mlink-label">{l.label}</span><span className="xnav-mlink-sub">{l.sub}</span></span>
               <ArrowRight size={16} className="xnav-mlink-arrow"/>
-            </button>
+            </a>
           ))}
         </div>
         <div className="xnav-menu-ctas" style={{ "--i": LINKS.length } as React.CSSProperties}>

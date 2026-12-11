@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /student-portal
+Disallow: /trainer-portal
+Disallow: /admin-portal
+Disallow: /crm
+Disallow: /demo/
+
+Sitemap: https://kmtechnologies.dpdns.org/sitemap.xml
