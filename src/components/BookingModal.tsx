@@ -1,6 +1,7 @@
 import { useState, useEffect, createContext, useContext, useRef, type ReactNode } from "react";
 import { X, Calendar, MessageSquare, Phone, User, Mail, ChevronDown, CheckCircle } from "lucide-react";
 import { WA_NUMBER } from "../data";
+import { saveLead } from "../lib/leads";
 import { PHONE_RE, normalisePhone } from "../utils";
 
 type ModalType = "demo" | "meeting" | "quote" | null;
@@ -51,6 +52,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     const batchInfo = type === "demo" ? `%0ABatch: ${batch}` : "";
     const text = `Hi, I want to book a ${label}.%0A%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(form.phone)}%0AEmail: ${encodeURIComponent(form.email)}%0AInterest: ${encodeURIComponent(interest)}${batchInfo}${form.message ? `%0AMessage: ${encodeURIComponent(form.message)}` : ""}`;
 
+    saveLead({ name: form.name, phone: form.phone, email: form.email, service: `${label}: ${interest}`,
+      message: [form.message, type === "demo" ? `Batch: ${batch}` : ""].filter(Boolean).join("\n") });
     window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
 
     setStep("success");

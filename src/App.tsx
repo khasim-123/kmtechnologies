@@ -44,13 +44,16 @@ import { PlacementPage }      from "./pages/PlacementPage";
 import { AdminPage }          from "./pages/AdminPage";
 import { StudentPortal }      from "./student/StudentPortal";
 import { TrainerPortal }      from "./trainer/TrainerPortal";
-import { AdminPortal }        from "./pages/AdminPortal";
 import { TrustSection }       from "./pages/landing/TrustSection";
 import { AppDevelopment }     from "./pages/landing/AppDevelopment";
 import { SkillAssessment }    from "./tools/SkillAssessment";
 import { CostEstimator }      from "./tools/CostEstimator";
 import { CRMPortal }          from "./crm/CRMPortal";
 import { ToolPage }           from "./pages/tools/ToolPage";
+import { lazy, Suspense }     from "react";
+
+// The admin panel loads only when someone opens /admin-portal, so the public site stays light.
+const AdminApp = lazy(() => import("./adminpanel/AdminApp"));
 
 const WA_FLOAT = (
   <>
@@ -110,7 +113,7 @@ function Routes({ page }: { page: ReturnType<typeof useNavigation>["page"] }) {
 
   if (page === "student-portal") return <StudentPortal/>;
   if (page === "trainer-portal") return <RoleGuard roles={["Faculty","Admin","CollegeAdmin"]}><TrainerPortal/></RoleGuard>;
-  if (page === "admin-portal")   return <RoleGuard roles={["Admin"]}><AdminPortal/></RoleGuard>;
+  if (page === "admin-portal")   return <Suspense fallback={null}><AdminApp/></Suspense>;
 
   if (page === "page-contact")   return <DedicatedPage contact={false}><ContactPage/></DedicatedPage>;
   if (page === "page-mentoring") return <DedicatedPage><MentoringPage/></DedicatedPage>;

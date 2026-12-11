@@ -4,6 +4,7 @@ import { WA_NUMBER, PHONE_DISPLAY, PHONE_TEL } from "../data";
 import { PHONE_RE, normalisePhone } from "../utils";
 import { useToast } from "./Toast";
 import { SplitWords } from "./fx/SplitWords";
+import { saveLead } from "../lib/leads";
 import { Mail, MapPin, Phone, Globe, Smartphone, GraduationCap, UserRound, Users, Presentation, MoreHorizontal, ArrowUpRight, Check, ShieldCheck, Sparkles, Clock3 } from "lucide-react";
 
 const EMAIL = "kmtechnologies.business@outlook.com";
@@ -55,6 +56,8 @@ export function Contact({ heading = true }: { heading?: boolean }) {
     if (Object.values(next).some(Boolean)) { setErrors(next); return; }
     setErrors(emptyErrors); setSubmitting(true);
     const lines = ["Hi,", "", `Name: ${form.name}`, `Phone: ${form.phone}`, `Email: ${form.email}`, `Company / College: ${form.company || "Not specified"}`, `Service: ${form.service}`, `Budget: ${form.budget || "Not specified"}`, `Message: ${form.msg}`];
+    saveLead({ name: form.name, phone: form.phone, email: form.email, service: form.service,
+      message: [form.msg, form.company && `Company / college: ${form.company}`, form.budget && `Budget: ${form.budget}`].filter(Boolean).join("\n") });
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
     setSent(true); toast("Your request is ready to send on WhatsApp."); setForm(emptyForm);
     timerRef.current = setTimeout(() => { setSent(false); setSubmitting(false); }, 6000);
