@@ -14,6 +14,7 @@ interface DashboardData {
   students_active: number; student_fees_due: number;
   outstanding: number; overdue_invoices: number;
   income_month: number; expense_month: number;
+  income_total: number; expense_total: number; income_fy: number; payments_count: number;
   monthly: Month[];
 }
 
@@ -46,6 +47,19 @@ export function Dashboard({ go }: { go: (v: View) => void }) {
           <p>{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
         </div>
       </header>
+
+      <button className="kma-hero" onClick={() => go("payments")}>
+        <div className="kma-hero-main">
+          <span className="kma-tile-label">Total revenue (all time)</span>
+          <span className="kma-hero-value">{money(d.income_total)}</span>
+          <span className="kma-tile-sub">From {d.payments_count} {d.payments_count === 1 ? "payment" : "payments"}</span>
+        </div>
+        <dl className="kma-hero-stats">
+          <div><dt>This financial year</dt><dd>{money(d.income_fy)}</dd></div>
+          <div><dt>Total expenses</dt><dd>{money(d.expense_total)}</dd></div>
+          <div><dt>Net profit (all time)</dt><dd className={num(d.income_total) - num(d.expense_total) < 0 ? "neg" : ""}>{money(num(d.income_total) - num(d.expense_total))}</dd></div>
+        </dl>
+      </button>
 
       <div className="kma-tiles">
         {tiles.map(t => (

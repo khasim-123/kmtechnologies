@@ -28,6 +28,12 @@ SELECT json_build_object(
                         WHERE status IN ('Active', 'Completed') AND balance > 0),
   'outstanding',     (SELECT coalesce(sum(balance), 0) FROM km_invoices_v WHERE state IN ('Sent', 'Partial', 'Overdue')),
   'overdue_invoices',(SELECT count(*) FROM km_invoices_v WHERE state = 'Overdue'),
+  'income_total',    (SELECT coalesce(sum(amount), 0) FROM km_payments),
+  'expense_total',   (SELECT coalesce(sum(amount), 0) FROM km_expenses),
+  'payments_count',  (SELECT count(*) FROM km_payments),
+  -- Indian financial year: 1 April to 31 March.
+  'income_fy',       (SELECT coalesce(sum(amount), 0) FROM km_payments
+                        WHERE date >= make_date(extract(year FROM current_date - interval '3 months')::int, 4, 1)),
   'income_month',    (SELECT coalesce(sum(amount), 0) FROM km_payments WHERE date >= date_trunc('month', current_date)),
   'expense_month',   (SELECT coalesce(sum(amount), 0) FROM km_expenses WHERE date >= date_trunc('month', current_date)),
   'monthly',         (SELECT json_agg(json_build_object(
