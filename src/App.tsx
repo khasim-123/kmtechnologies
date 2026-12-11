@@ -1,6 +1,8 @@
 import "./App.css";
 import "./styles/redesign.css";
 import "./styles/motion.css";
+import "./styles/themes.css";
+import "./styles/premium.css";
 import "./styles/mobile.css";
 import { useScrollMotion }    from "./hooks/useScrollMotion";
 import { Cursor }             from "./components/fx/Cursor";
@@ -21,7 +23,7 @@ import { Footer }             from "./components/Footer";
 import { WhatsAppIcon }       from "./components/WhatsAppIcon";
 import { Contact }            from "./components/Contact";
 import { WA_NUMBER }          from "./data";
-import { LandingHero }        from "./pages/landing/LandingHero";
+import { HeroSlider }         from "./pages/landing/HeroSlider";
 import { ServicesOverview }   from "./pages/landing/ServicesOverview";
 import { FinalYearProjects }  from "./pages/landing/FinalYearProjects";
 import { Mentoring }          from "./pages/landing/Mentoring";
@@ -67,7 +69,7 @@ function LandingPage() {
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <ScrollProgress/><Nav/>
       <main id="main-content" aria-label="Page content">
-        <LandingHero/>
+        <HeroSlider/>
         <ServicesOverview/>
         <ScrollBand/>
         <AppDevelopment/>

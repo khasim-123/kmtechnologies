@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { HeroVariant } from "../../three/heroScene";
+import type { HeroPalette, HeroVariant } from "../../three/heroScene";
 
 function hasWebGL() {
   try {
@@ -9,7 +9,7 @@ function hasWebGL() {
 }
 
 /** Lazily loads three.js and mounts the hero scene; shows a CSS orb until ready or if WebGL is unavailable. */
-export function Hero3D({ variant = "core", className = "" }: { variant?: HeroVariant; className?: string }) {
+export function Hero3D({ variant = "core", palette = "brand", className = "" }: { variant?: HeroVariant; palette?: HeroPalette; className?: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -21,11 +21,11 @@ export function Hero3D({ variant = "core", className = "" }: { variant?: HeroVar
     let handle: { dispose: () => void } | undefined;
     import("../../three/heroScene").then(({ createHeroScene }) => {
       if (disposed) return;
-      handle = createHeroScene(canvas, host, variant);
+      handle = createHeroScene(canvas, host, variant, palette);
       requestAnimationFrame(() => !disposed && setReady(true));
     }).catch(() => { /* keep CSS fallback */ });
     return () => { disposed = true; handle?.dispose(); };
-  }, [variant]);
+  }, [variant, palette]);
 
   return (
     <div ref={hostRef} className={`x3d x3d-${variant}${ready ? " is-ready" : ""} ${className}`} aria-hidden="true">

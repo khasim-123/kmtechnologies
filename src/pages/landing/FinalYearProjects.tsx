@@ -23,7 +23,7 @@ const DOMAINS = [
 export function FinalYearProjects() {
   const { navigate } = useNavigation();
   return (
-    <section className="xsec" id="final-year-projects" aria-labelledby="fyp-title">
+    <section className="xsec xsec-themed theme-students" id="final-year-projects" aria-labelledby="fyp-title">
       <div className="xwrap">
         <header className="xhead xhead-center">
           <span className="xeyebrow" data-reveal>Final year project support</span>

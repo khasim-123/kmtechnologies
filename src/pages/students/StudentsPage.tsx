@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, TrendingUp, Award, Clock, BookOpen, Users, Star, ChevronRight } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { useBooking }  from "../../components/BookingModal";
 import { useNavigation } from "../../context/Navigation";
 import { COURSES, COURSE_CATEGORIES } from "../../student/data/courses";
@@ -38,7 +39,7 @@ export function StudentsPage() {
   const filtered = COURSES.filter(c => catFilter==="All" || c.category===catFilter);
 
   return (
-    <PageLayout badge="For Students" title="Master tech. Get hired." subtitle="Project-based training by senior developers. Build real apps, earn a certificate, and land your first IT job in 2–3 months." gradient="linear-gradient(135deg,#1E1B4B 0%,#4F46E5 50%,#7C3AED 100%)" eyebrow="Students">
+    <PageLayout {...HERO_MEDIA.students} badge="For Students" title="Master tech. Get hired." subtitle="Project-based training by senior developers. Build real apps, earn a certificate, and land your first IT job in 2–3 months." gradient="linear-gradient(135deg,#1E1B4B 0%,#4F46E5 50%,#7C3AED 100%)" eyebrow="Students">
 
       {/* Outcomes bar */}
       <div className="sp2-outcomes">

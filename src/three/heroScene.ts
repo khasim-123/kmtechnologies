@@ -65,13 +65,11 @@ void main(){
 
 const CORE_FRAG = /* glsl */ `
 uniform float uTime;
+uniform vec3 uDeep; uniform vec3 uBrand; uniform vec3 uCyan; uniform vec3 uViolet;
 varying vec3 vNormal; varying vec3 vView; varying float vNoise; varying vec3 vPos;
 void main(){
   vec3 N = normalize(vNormal); vec3 V = normalize(vView);
-  vec3 deep   = vec3(0.075, 0.235, 0.478);  // #133C7A
-  vec3 brand  = vec3(0.102, 0.310, 0.569);  // #1A4F91
-  vec3 cyan   = vec3(0.180, 0.690, 0.960);  // #2EB0F5
-  vec3 violet = vec3(0.420, 0.380, 1.000);  // #6B61FF
+  vec3 deep = uDeep; vec3 brand = uBrand; vec3 cyan = uCyan; vec3 violet = uViolet;
   float t = clamp(vNoise*0.5 + 0.5 + vPos.y*0.22, 0.0, 1.0);
   vec3 col = mix(deep, brand, smoothstep(0.0, 0.45, t));
   col = mix(col, cyan, smoothstep(0.45, 1.0, t));
@@ -109,6 +107,15 @@ void main(){
 
 export type HeroVariant = "core" | "knot" | "ring" | "pill";
 
+/** Colour worlds for each audience: [deep, brand, accent, accent-2]. */
+export type HeroPalette = "brand" | "apps" | "students" | "mentor";
+const PALETTES: Record<HeroPalette, [number, number, number, number]> = {
+  brand:    [0x133c7a, 0x1a4f91, 0x2eb0f5, 0x6b61ff],
+  apps:     [0x0b2a5b, 0x1a5fc1, 0x38bdf8, 0x6366f1],
+  students: [0x2e1065, 0x6d28d9, 0xc084fc, 0xec4899],
+  mentor:   [0x064e3b, 0x0f8a6c, 0x34d399, 0x5eead4],
+};
+
 /** Per-variant centrepiece geometry, displacement strength and wireframe cage. */
 function variantParts(variant: HeroVariant, small: boolean) {
   switch (variant) {
@@ -127,7 +134,8 @@ function variantParts(variant: HeroVariant, small: boolean) {
   }
 }
 
-export function createHeroScene(canvas: HTMLCanvasElement, host: HTMLElement, variant: HeroVariant = "core"): HeroSceneHandle {
+export function createHeroScene(canvas: HTMLCanvasElement, host: HTMLElement, variant: HeroVariant = "core", palette: HeroPalette = "brand"): HeroSceneHandle {
+  const [cDeep, cBrand, cAccent, cAccent2] = PALETTES[palette];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const small = window.innerWidth < 760;
 
@@ -145,7 +153,9 @@ export function createHeroScene(canvas: HTMLCanvasElement, host: HTMLElement, va
 
   // Core
   const parts = variantParts(variant, small);
-  const coreUniforms = { uTime: { value: 0 }, uEnergy: { value: 0 }, uAmp: { value: parts.amp } };
+  const coreUniforms = { uTime: { value: 0 }, uEnergy: { value: 0 }, uAmp: { value: parts.amp },
+    uDeep: { value: new THREE.Color(cDeep) }, uBrand: { value: new THREE.Color(cBrand) },
+    uCyan: { value: new THREE.Color(cAccent) }, uViolet: { value: new THREE.Color(cAccent2) } };
   const coreGeo = parts.geo;
   const coreMat = new THREE.ShaderMaterial({ vertexShader: CORE_VERT, fragmentShader: CORE_FRAG, uniforms: coreUniforms });
   const core = new THREE.Mesh(coreGeo, coreMat);
@@ -155,13 +165,13 @@ export function createHeroScene(canvas: HTMLCanvasElement, host: HTMLElement, va
   // Wireframe lattice
   const latticeGeo = parts.lattice;
   const latticeEdges = new THREE.EdgesGeometry(latticeGeo);
-  const latticeMat = new THREE.LineBasicMaterial({ color: 0x1a4f91, transparent: true, opacity: 0.22 });
+  const latticeMat = new THREE.LineBasicMaterial({ color: cBrand, transparent: true, opacity: 0.22 });
   const lattice = new THREE.LineSegments(latticeEdges, latticeMat);
   root.add(lattice);
 
   // Lattice vertices as nodes
   const nodeGeo = new THREE.SphereGeometry(0.035, 12, 12);
-  const nodeMat = new THREE.MeshBasicMaterial({ color: 0x2eb0f5 });
+  const nodeMat = new THREE.MeshBasicMaterial({ color: cAccent });
   const verts = latticeGeo.getAttribute("position");
   const seen = new Set<string>();
   const nodes = new THREE.Group();
@@ -180,9 +190,9 @@ export function createHeroScene(canvas: HTMLCanvasElement, host: HTMLElement, va
   const ringGeos: THREE.BufferGeometry[] = [];
   const satGeo = new THREE.SphereGeometry(0.075, 16, 16);
   const rings = [
-    { r: 2.55, tilt: [1.15, 0.2, 0], color: 0x1a4f91, speed: 0.42, satColor: 0x6b61ff },
-    { r: 2.95, tilt: [1.9, -0.55, 0.3], color: 0x2eb0f5, speed: -0.3, satColor: 0x1a4f91 },
-    { r: 3.35, tilt: [0.5, 0.9, -0.2], color: 0x6b61ff, speed: 0.22, satColor: 0x2eb0f5 },
+    { r: 2.55, tilt: [1.15, 0.2, 0], color: cBrand, speed: 0.42, satColor: cAccent2 },
+    { r: 2.95, tilt: [1.9, -0.55, 0.3], color: cAccent, speed: -0.3, satColor: cBrand },
+    { r: 3.35, tilt: [0.5, 0.9, -0.2], color: cAccent2, speed: 0.22, satColor: cAccent },
   ].map(cfg => {
     const pivot = new THREE.Group();
     pivot.rotation.set(cfg.tilt[0], cfg.tilt[1], cfg.tilt[2]);
@@ -217,7 +227,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, host: HTMLElement, va
   pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   pGeo.setAttribute("aScale", new THREE.BufferAttribute(scale, 1));
   pGeo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
-  const pUniforms = { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio }, uColor: { value: new THREE.Color(0x1a4f91) } };
+  const pUniforms = { uTime: { value: 0 }, uPixelRatio: { value: pixelRatio }, uColor: { value: new THREE.Color(cBrand) } };
   const pMat = new THREE.ShaderMaterial({ vertexShader: POINTS_VERT, fragmentShader: POINTS_FRAG, uniforms: pUniforms, transparent: true, depthWrite: false });
   const points = new THREE.Points(pGeo, pMat);
   scene.add(points);

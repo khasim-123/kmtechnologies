@@ -1,11 +1,12 @@
 import { Award, Users, Clock, Star, ArrowRight, Heart, Lightbulb, Shield, Zap, Check, Smartphone, GraduationCap, UserRound, Quote } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { useBooking } from "../../components/BookingModal";
 import { SplitWords } from "../../components/fx/SplitWords";
 import { CountUp } from "../../components/fx/CountUp";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 import { WA_NUMBER } from "../../data";
-import aboutVisual from "../../assets/visuals/concept-about.webp";
+import aboutVisual from "../../assets/photos/developers-office.webp";
 
 const STATS = [
   { icon: <Clock size={20}/>, value: 10, suffix: "+", label: "Years of experience", tone: "blue" },
@@ -40,7 +41,7 @@ const ACHIEVEMENTS = [
 export function AboutPage() {
   const { open } = useBooking();
   return (
-    <PageLayout
+    <PageLayout {...HERO_MEDIA.about}
       badge="About us"
       title="We build apps. We grow developers."
       subtitle="KM Technologies is a team of senior developers, testers and mentors from Hyderabad. We ship real apps for businesses — and help students and professionals learn to do the same."
@@ -101,7 +102,7 @@ export function AboutPage() {
 
       {/* Visual banner */}
       <figure className="xab-banner" data-scroll data-reveal="scale">
-        <img src={aboutVisual} alt="Illustrative visual of connected web, mobile and cloud software" loading="lazy" width="1200" height="675"/>
+        <img src={aboutVisual} alt="A software team working at their desks" loading="lazy" width="1200" height="675"/>
         <figcaption>
           <span>Our approach</span>
           <b>Build · Mentor · Deliver</b>

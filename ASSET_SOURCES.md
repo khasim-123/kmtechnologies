@@ -15,6 +15,26 @@ This register covers assets added during the visual refresh. Concept visuals are
 | `src/assets/visuals/concept-restaurant-pos.webp` | Restaurant POS portfolio card | Original image generated with OpenAI image generation for KM Technologies | Not applicable — generated asset | Conceptual POS UI mockup. Displayed as **Concept demo**, not a client screenshot. | 2026-07-18 |
 | `src/assets/visuals/concept-ai-rag-chatbot.webp` | AI / RAG Chatbot portfolio card | Original image generated with OpenAI image generation for KM Technologies | Not applicable — generated asset | Conceptual knowledge-assistant UI mockup. Displayed as **Concept demo**, not a client screenshot. | 2026-07-18 |
 
+## Stock photographs (Unsplash)
+
+These real photographs replaced the AI-generated visuals on the live pages on 2026-12-11. They are used under the [Unsplash License](https://unsplash.com/license): free for commercial use, no permission or attribution required (credit given here as courtesy). They are not photos of KM Technologies staff, students, offices or clients. Before relying on any one of them, open its source page and confirm it still shows the standard Unsplash License (not Unsplash+).
+
+| File | Used in | Photographer | Source page | Licence | Accessed |
+| --- | --- | --- | --- | --- | --- |
+| `src/assets/photos/mentor-guiding-students.webp` | Home Mentoring banner, hero mentoring slide, Mentoring page hero, Courses page banner | Poddar Group of Institutions | https://unsplash.com/photos/teacher-guiding-students-on-computer-in-classroom-ereEoYDIl20 | Unsplash License | 2026-12-11 |
+| `src/assets/photos/students-prototype-demo.webp` | Hero students slide, Final Year Projects page hero | Evan Marvell | https://unsplash.com/photos/group-of-young-people-engaging-with-technology-indoors-vG2SoCSpPEU | Unsplash License | 2026-12-11 |
+| `src/assets/photos/student-coding-laptop.webp` | Final Year Projects banner, Courses and Students page heroes | Ibrahim Yusuf | https://unsplash.com/photos/vWJtYRfE_rw | Unsplash License | 2026-12-11 |
+| `src/assets/photos/developers-coding.webp` | Mentoring page banner | Compagnons | https://unsplash.com/photos/Im_cQ6hQo10 | Unsplash License | 2026-12-11 |
+| `src/assets/photos/mobile-app-in-hand.webp` | App Development page hero | Balázs Kétyi | https://unsplash.com/photos/sScmok4Iq1o | Unsplash License | 2026-12-11 |
+| `src/assets/photos/developers-code-review.webp` | App Development page (web apps section) | Shamin Haky | https://unsplash.com/photos/two-men-working-on-computers-in-an-office-RIk-i9rXPao | Unsplash License | 2026-12-11 |
+| `src/assets/photos/team-whiteboard.webp` | About page hero | Austin Distel | https://unsplash.com/photos/wD1LRb9OeEo | Unsplash License | 2026-12-11 |
+| `src/assets/photos/developers-office.webp` | About page body, Pricing page hero | Compagnons | https://unsplash.com/photos/people-working-in-sunlit-office-workspace-AQTA5E6mCNU | Unsplash License | 2026-12-11 |
+| `src/assets/photos/support-headset.webp` | Contact page hero | Petr Macháček | https://unsplash.com/photos/BeVGrXEktIk | Unsplash License | 2026-12-11 |
+| `src/assets/photos/analytics-dashboard.webp` | Hero apps slide, app showcase (dashboards) | Luke Chesser | https://unsplash.com/photos/graphs-of-performance-analytics-on-a-laptop-screen-JKUTrJ4vK00 | Unsplash License | 2026-12-11 |
+| `src/assets/photos/pos-terminal.webp` | Hero apps slide, app showcase (POS) | Simon Kadula | https://unsplash.com/photos/a-person-is-using-a-pos-machine-in-a-store--gkndM1GvSA | Unsplash License | 2026-12-11 |
+| `src/assets/photos/doctors-tablet.webp` | App showcase (hospital & clinic) | Vitaly Gariev | https://unsplash.com/photos/two-doctors-looking-at-a-tablet-together-2kopEHjST-g | Unsplash License | 2026-12-11 |
+| `src/assets/photos/office-documents.webp` | App showcase (case & document management) | Vitaly Gariev | https://unsplash.com/photos/man-in-office-reviewing-documents-at-desk-documents-cX62K66gMUk | Unsplash License | 2026-12-11 |
+
 ## Notes
 
 - The portfolio tiles on the home page are code-created conceptual UI placeholders and are visibly labelled **Concept demo**. They can be replaced with real approved screenshots later without changing the card layout.

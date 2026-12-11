@@ -4,11 +4,14 @@ import {
   Database, GitBranch, Binary, ClipboardCheck, Map, Code2, Rocket, Sun, CalendarDays, Video, Mic, MicOff, Plus,
 } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { useBooking } from "../../components/BookingModal";
 import { SplitWords } from "../../components/fx/SplitWords";
 import { CountUp } from "../../components/fx/CountUp";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 import { WA_NUMBER } from "../../data";
+import { ImageBanner } from "../../components/fx/ImageBanner";
+import learnPhoto from "../../assets/photos/developers-coding.webp";
 
 const STATS = [
   { icon: <Award size={20}/>, value: 500, suffix: "+", label: "Learners mentored", tone: "blue" },
@@ -91,7 +94,7 @@ export function MentoringPage() {
   const total = SESSION.reduce((a, s) => a + s.min, 0);
 
   return (
-    <PageLayout
+    <PageLayout theme="mentor" {...HERO_MEDIA.mentoring}
       badge="Mentoring & classes"
       title="Learn from developers who build every day."
       subtitle="1:1 mentorship, small group classes and software coaching from senior developers in Hyderabad, online or in person."
@@ -108,6 +111,8 @@ export function MentoringPage() {
           </div>
         ))}
       </div>
+
+      <ImageBanner src={learnPhoto} position="60% 50%" kicker="1:1 · Small groups · Coaching" title={<>Real developers. Real code. <em>Real progress.</em></>}/>
 
       {/* Format chooser */}
       <div className="xm-block xm-first">

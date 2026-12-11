@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CheckCircle2, ArrowRight, Zap, Shield, Clock, Users } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { scrollToSection } from "../../utils";
 import { useNavigation } from "../../context/Navigation";
 import { useBooking } from "../../components/BookingModal";
@@ -63,7 +64,7 @@ export function PricingPage() {
   const { open } = useBooking();
 
   return (
-    <PageLayout
+    <PageLayout {...HERO_MEDIA.pricing}
       badge="Pricing"
       title="Simple, honest pricing."
       subtitle="No hidden fees. No retainer traps. Development projects get a custom quote after a free consultation. Courses and group classes have clear fees with EMI available."

@@ -2,10 +2,13 @@ import { useState } from "react";
 import { Globe, Smartphone, Server, ArrowRight, Layers, ShieldCheck, Clock, Zap, Cloud, Database, Code2, LayoutDashboard, CreditCard,
   MessageSquare, ClipboardList, Rocket, Lock, BadgeCheck, MonitorPlay, Store, Wrench, FileCode2, Calculator, TrendingUp, Check } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { useBooking } from "../../components/BookingModal";
 import { useNavigation } from "../../context/Navigation";
 import { SplitWords } from "../../components/fx/SplitWords";
-import servicesVisual from "../../assets/visuals/concept-services.webp";
+import servicesVisual from "../../assets/photos/developers-code-review.webp";
+import { AppShowcase } from "../../components/fx/AppShowcase";
+import { LiveApps } from "../../components/fx/LiveApps";
 
 const TABS = [
   { id:"web",     icon: <Globe size={22}/>,           label: "Web Applications",    short: "Websites, portals & dashboards",   tone: "blue" },
@@ -108,7 +111,7 @@ export function ServicesPage() {
   const { navigate } = useNavigation();
 
   return (
-    <PageLayout
+    <PageLayout theme="apps" {...HERO_MEDIA.apps}
       badge="Web & Mobile App Development"
       title="We build web & mobile apps."
       subtitle="Websites, web apps and Android & iOS apps — with the admin panel and backend behind them. Design, development, testing, store publishing and support, all in one team."
@@ -150,7 +153,7 @@ export function ServicesPage() {
 
           <aside className="xs-panel-side">
             <figure className="xs-visual" data-scroll>
-              <img src={servicesVisual} alt="Concept illustration of a connected web, mobile, cloud and API delivery workflow" width="1200" height="675" loading="lazy"/>
+              <img src={servicesVisual} alt="Developers reviewing code together at a workstation" width="1200" height="675" loading="lazy"/>
             </figure>
             <div className="xs-stack">
               <span className="xs-side-label">Technology stack</span>
@@ -173,6 +176,19 @@ export function ServicesPage() {
             <button className="xbtn xbtn-primary xbtn-lg xs-cta" data-magnetic onClick={() => open("quote")}>Get a free quote<ArrowRight size={17}/></button>
           </aside>
         </div>
+      </div>
+
+      {/* Published apps (src/data/liveApps.ts) */}
+      <LiveApps className="xs-block"/>
+
+      {/* App showcase */}
+      <div className="xs-block xsec-dark xdark-panel">
+        <header className="xhead xhead-center">
+          <span className="xeyebrow" data-reveal>What we can build</span>
+          <SplitWords className="xtitle" parts={["Real business apps,", { text: "built to scale.", className: "xgrad-text" }]}/>
+          <p className="xlead" data-reveal>Dashboards, point-of-sale, healthcare and document systems. If your business runs on it, we can build it.</p>
+        </header>
+        <AppShowcase/>
       </div>
 
       {/* Process */}

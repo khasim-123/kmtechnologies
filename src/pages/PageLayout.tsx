@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
-import { PageHero } from "../components/fx/PageHero";
-import type { HeroVariant } from "../three/heroScene";
+import { PageHero, type HeroFloat } from "../components/fx/PageHero";
+import type { HeroPalette, HeroVariant } from "../three/heroScene";
+
+/** Audience theme: changes colours across the whole page (see .theme-* in themes.css). */
+export type Theme = "brand" | "apps" | "students" | "mentor";
 
 interface Props {
   badge: string;
@@ -10,6 +13,12 @@ interface Props {
   gradient?: string;
   eyebrow: string;
   variant?: HeroVariant;
+  theme?: Theme;
+  /** Photo shown in the hero; without one the 3D centrepiece is shown. */
+  image?: string;
+  imagePosition?: string;
+  imageAlt?: string;
+  floats?: HeroFloat[];
   children: ReactNode;
 }
 
@@ -21,10 +30,11 @@ const VARIANTS: Record<string, HeroVariant> = {
   "Our Story": "core",
 };
 
-export function PageLayout({ badge, title, subtitle, eyebrow, variant, children }: Props) {
+export function PageLayout({ badge, title, subtitle, eyebrow, variant, theme = "brand", image, imagePosition, imageAlt, floats, children }: Props) {
   return (
-    <div className="pg-root">
-      <PageHero badge={badge} title={title} subtitle={subtitle} crumb={eyebrow} variant={variant ?? VARIANTS[eyebrow] ?? "knot"}/>
+    <div className={`pg-root theme-${theme}`}>
+      <PageHero badge={badge} title={title} subtitle={subtitle} crumb={eyebrow} variant={variant ?? VARIANTS[eyebrow] ?? "knot"} palette={theme as HeroPalette}
+        image={image} imagePosition={imagePosition} imageAlt={imageAlt} floats={floats}/>
       <div className="pg-body">
         {children}
       </div>

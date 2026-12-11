@@ -5,11 +5,14 @@ import {
   Video, Clock, BookOpenCheck,
 } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { useBooking } from "../../components/BookingModal";
 import { SplitWords } from "../../components/fx/SplitWords";
 import { CountUp } from "../../components/fx/CountUp";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 import { WA_NUMBER } from "../../data";
+import { ImageBanner } from "../../components/fx/ImageBanner";
+import projectVisual from "../../assets/photos/student-coding-laptop.webp";
 
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=Hi, I need help with my final year project`;
 
@@ -87,7 +90,7 @@ export function FinalYearProjectsPage() {
   const ActiveIcon = active.icon;
 
   return (
-    <PageLayout
+    <PageLayout theme="students" {...HERO_MEDIA.projects}
       badge="Final year projects"
       title="A project you can build, explain and defend."
       subtitle="Real, working final year projects for B.Tech, M.Tech, MCA and BCA students, guided by senior developers from your first idea to your final viva."
@@ -104,6 +107,8 @@ export function FinalYearProjectsPage() {
           </div>
         ))}
       </div>
+
+      <ImageBanner src={projectVisual} position="55% 40%" kicker="Idea · Build · Report · Viva" title={<>From your first idea <em>to a confident viva.</em></>}/>
 
       {/* Intro + project kit */}
       <div className="xfp-intro">

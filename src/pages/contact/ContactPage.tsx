@@ -3,6 +3,7 @@ import {
   ArrowRight, Smartphone, GraduationCap, UserRound, Send, PhoneCall, FileCheck2, MapPin, Globe2, Wifi, Plus, Phone, Mail, ShieldCheck,
 } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { Contact } from "../../components/Contact";
 import { useBooking } from "../../components/BookingModal";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
@@ -36,7 +37,7 @@ export function ContactPage() {
 
   return (
     <>
-      <PageLayout
+      <PageLayout {...HERO_MEDIA.contact}
         badge="Contact"
         title="Let's talk about what you need."
         subtitle="An app to build, a final year project to finish or a skill to learn. Tell us, and a senior developer will get back to you with honest advice."

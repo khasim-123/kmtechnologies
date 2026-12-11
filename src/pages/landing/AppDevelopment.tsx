@@ -2,6 +2,8 @@ import { ArrowRight, Smartphone, Apple, Globe, Server, Store, LayoutDashboard, S
 import { useBooking } from "../../components/BookingModal";
 import { useNavigation } from "../../context/Navigation";
 import { SplitWords } from "../../components/fx/SplitWords";
+import { AppShowcase } from "../../components/fx/AppShowcase";
+import { LiveApps } from "../../components/fx/LiveApps";
 
 const CAPABILITIES = [
   { icon: Smartphone, label: "Android apps" },
@@ -22,7 +24,7 @@ export function AppDevelopment() {
   const { open } = useBooking();
   const { navigate } = useNavigation();
   return (
-    <section className="xsec xsec-tint" id="app-development" aria-labelledby="app-title">
+    <section className="xsec xsec-dark theme-apps" id="app-development" aria-labelledby="app-title">
       <div className="xsec-aurora" aria-hidden="true"/>
       <div className="xwrap">
         <div className="xai-top">
@@ -70,6 +72,14 @@ export function AppDevelopment() {
             <span className="xstore xstore-b" aria-hidden="true"><Apple size={13}/>App Store</span>
           </div>
         </div>
+
+        <header className="xhead xhead-center xsc-head">
+          <span className="xeyebrow" data-reveal>What we can build</span>
+          <SplitWords className="xtitle" parts={["Real business apps,", { text: "built to scale.", className: "xgrad-text" }]}/>
+        </header>
+        <AppShowcase/>
+
+        <LiveApps limit={3} showAllLink/>
 
         <ul className="xpromises" data-stagger aria-label="Included in every project">
           {PROMISES.map(({ icon: Icon, text }) => <li key={text} data-reveal="up"><Icon size={16}/>{text}</li>)}

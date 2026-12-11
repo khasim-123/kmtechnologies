@@ -1,0 +1,62 @@
+/* =====================================================================
+   Audience themes
+   Each audience gets its own colour world. A theme overrides the shared
+   design tokens, so every component inside picks the colours up.
+     .theme-apps      App development — electric blue on deep navy
+     .theme-students  Final year projects — violet to pink, academic
+     .theme-mentor    Mentoring & courses — emerald with warm gold
+   ===================================================================== */
+
+/* Brand (KM navy and sky blue): the default for pages without an audience theme */
+:root, .theme-brand {
+  --th-deep: #050D22; --th-deep-2: #12336B; --th-glow: rgba(46, 176, 245, .34); --th-glow-2: rgba(107, 97, 255, .30);
+  --th-soft: #EEF4FF; --th-soft-2: #F6F9FF; --th-ink-accent: #7DD3FC; --th-ink-accent-2: #B4B0FF;
+}
+.theme-apps {
+  --x-blue: #1A5FC1; --x-blue-2: #3B8BF6; --x-cyan: #38BDF8; --x-violet: #6366F1;
+  --x-grad: linear-gradient(110deg, #1A5FC1 0%, #3B8BF6 38%, #38BDF8 62%, #6366F1 100%);
+  --x-grad-btn: linear-gradient(135deg, #0F3F8C 0%, #1A5FC1 55%, #3B8BF6 100%);
+  --th-deep: #050B1A; --th-deep-2: #0B1F45; --th-glow: rgba(56, 189, 248, .35); --th-glow-2: rgba(99, 102, 241, .32);
+  --th-soft: #EEF5FF; --th-soft-2: #F4F8FF; --th-ink-accent: #7DD3FC; --th-ink-accent-2: #A5B4FC;
+}
+.theme-students {
+  --x-blue: #6D28D9; --x-blue-2: #8B5CF6; --x-cyan: #C084FC; --x-violet: #EC4899;
+  --x-grad: linear-gradient(110deg, #6D28D9 0%, #8B5CF6 35%, #C084FC 60%, #EC4899 100%);
+  --x-grad-btn: linear-gradient(135deg, #4C1D95 0%, #6D28D9 50%, #9333EA 100%);
+  --th-deep: #12062B; --th-deep-2: #2A0E5C; --th-glow: rgba(192, 132, 252, .38); --th-glow-2: rgba(236, 72, 153, .30);
+  --th-soft: #F5F0FF; --th-soft-2: #FBF7FF; --th-ink-accent: #D8B4FE; --th-ink-accent-2: #F9A8D4;
+}
+.theme-mentor {
+  --x-blue: #0F766E; --x-blue-2: #10B981; --x-cyan: #34D399; --x-violet: #F59E0B;
+  --x-grad: linear-gradient(110deg, #0F766E 0%, #10B981 40%, #34D399 62%, #F59E0B 100%);
+  --x-grad-btn: linear-gradient(135deg, #064E3B 0%, #0F766E 50%, #10B981 100%);
+  --th-deep: #03140F; --th-deep-2: #073B30; --th-glow: rgba(52, 211, 153, .32); --th-glow-2: rgba(245, 181, 68, .28);
+  --th-soft: #ECFAF4; --th-soft-2: #F5FCF8; --th-ink-accent: #6EE7B7; --th-ink-accent-2: #FCD34D;
+}
+
+/* Card tones follow the theme */
+.theme-students .xtone-blue   { --tone: #6D28D9; --tone-2: #8B5CF6; --tone-soft: rgba(109, 40, 217, .09); }
+.theme-students .xtone-cyan   { --tone: #C026D3; --tone-2: #E879F9; --tone-soft: rgba(192, 38, 211, .09); }
+.theme-students .xtone-violet { --tone: #DB2777; --tone-2: #F472B6; --tone-soft: rgba(219, 39, 119, .08); }
+.theme-mentor .xtone-blue     { --tone: #0F766E; --tone-2: #14B8A6; --tone-soft: rgba(15, 118, 110, .09); }
+.theme-mentor .xtone-cyan     { --tone: #059669; --tone-2: #34D399; --tone-soft: rgba(5, 150, 105, .09); }
+.theme-mentor .xtone-violet   { --tone: #D97706; --tone-2: #F5B544; --tone-soft: rgba(217, 119, 6, .09); }
+
+/* Page hero glows and checks follow the theme */
+.theme-brand .xblob-a, .theme-apps .xblob-a, .theme-students .xblob-a, .theme-mentor .xblob-a { background: radial-gradient(circle, var(--th-glow), transparent 62%); opacity: .7; }
+.theme-brand .xblob-b, .theme-apps .xblob-b, .theme-students .xblob-b, .theme-mentor .xblob-b { background: radial-gradient(circle, var(--th-glow-2), transparent 62%); opacity: .6; }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) .xeyebrow { color: var(--x-blue); background: color-mix(in srgb, var(--x-blue-2) 10%, #fff); border-color: color-mix(in srgb, var(--x-blue-2) 22%, transparent); }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) .xeyebrow::before { background: var(--x-blue-2); }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) .xcheck { color: var(--x-blue); background: color-mix(in srgb, var(--x-blue-2) 14%, #fff); }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) .xbtn-primary { box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--x-blue) 80%, transparent); }
+
+/* Dark panels inside a theme pick up its deep colour and glows */
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) :is(.xab-cta, .xfp-compare, .xs-case, .xc-why, .xfp-kit, .xm-call) {
+  background: radial-gradient(80% 90% at 100% 0%, var(--th-glow-2), transparent 60%), radial-gradient(70% 80% at 0% 100%, var(--th-glow), transparent 60%), var(--th-deep) !important; }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) :is(.xab-cta, .xfp-compare, .xc-why, .xfp-kit) .xgrad-text {
+  background: linear-gradient(90deg, var(--th-ink-accent), var(--th-ink-accent-2), var(--th-ink-accent)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) :is(.xprocess-dot, .xfp-journey-dot, .xct-next-ico, .xm-batch-ico) { background: var(--x-grad-btn); }
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) .xprocess-line i, :is(.theme-students, .theme-mentor) .xfp-journey-line i { background: var(--x-grad); }
+
+/* Light tinted panels */
+:is(.theme-brand, .theme-apps, .theme-students, .theme-mentor) :is(.xs-included, .xm-batches, .xab-achieve-card) { background: linear-gradient(135deg, var(--th-soft) 0%, var(--th-soft-2) 100%); }

@@ -2,11 +2,14 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { CoursePreview } from "../../components/CoursePreview";
 import { Clock, Users, Award, ArrowRight, BookOpen, Trophy, Briefcase, TrendingUp, UserRound, Presentation, GraduationCap, Search, Star, PlayCircle, Check, CalendarCheck, Code2, MessagesSquare, Rocket, X } from "lucide-react";
 import { PageLayout } from "../PageLayout";
+import { HERO_MEDIA } from "../heroMedia";
 import { COURSES as ALL_COURSES } from "../../student/data/courses";
 import { useBooking } from "../../components/BookingModal";
 import { useNavigation } from "../../context/Navigation";
 import { SplitWords } from "../../components/fx/SplitWords";
 import { CountUp } from "../../components/fx/CountUp";
+import { ImageBanner } from "../../components/fx/ImageBanner";
+import learnPhoto from "../../assets/photos/mentor-guiding-students.webp";
 
 const OUTCOMES = [
   { icon: <TrendingUp size={20}/>, value: 500, suffix: "+", label: "Students placed", tone: "blue" },
@@ -68,7 +71,7 @@ export function TrainingLandingPage() {
   );
 
   return (
-    <PageLayout
+    <PageLayout theme="mentor" {...HERO_MEDIA.courses}
       badge="Courses · Mentoring · Classes"
       title="Learn software. Get hired."
       subtitle="Software development courses through 1:1 mentorship, small group classes and career coaching — taught by developers who build real apps every day."
@@ -85,6 +88,8 @@ export function TrainingLandingPage() {
           </div>
         ))}
       </div>
+
+      <ImageBanner src={learnPhoto} position="70% 25%" kicker="Live classes · Real projects" title={<>Courses taught by people <em>who ship software.</em></>}/>
 
       {/* Ways to learn */}
       <div className="xc-block">
