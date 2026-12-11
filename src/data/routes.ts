@@ -18,7 +18,8 @@ export interface RouteInfo {
   path: string;
   title: string;
   description: string;
-  /** Listed in sitemap.xml and pre-rendered as its own HTML file. */
+  /** Listed in sitemap.xml and pre-rendered as its own HTML file.
+   *  A new one also needs a matching rewrite in vercel.json. */
   sitemap?: boolean;
   priority?: number;
   /** Ask search engines not to index (portals, demos, hidden pages). */

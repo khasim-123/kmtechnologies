@@ -1,6 +1,11 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+    { "source": "/app-development", "destination": "/app-development.html" },
+    { "source": "/final-year-projects", "destination": "/final-year-projects.html" },
+    { "source": "/mentoring", "destination": "/mentoring.html" },
+    { "source": "/courses", "destination": "/courses.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/((?!assets/)[^.]*)", "destination": "/index.html" }
   ]
 }
