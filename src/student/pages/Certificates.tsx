@@ -113,7 +113,7 @@ export function Certificates({ state, apiOnline }: Props) {
               <div className="cert-border-outer">
                 <div className="cert-border-inner">
                   <div className="cert-header-logo">🎓 KM Technologies</div>
-                  <div className="cert-header-sub">Build · Train · Deliver · Hyderabad</div>
+                  <div className="cert-header-sub">Build · Train · Deliver · Markapur</div>
                   <div className="cert-award">Certificate of Completion</div>
                   <div className="cert-presented">This is to certify that</div>
                   <div className="cert-student-name">{user?.name ?? "Student"}</div>

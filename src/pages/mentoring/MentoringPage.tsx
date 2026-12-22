@@ -81,7 +81,7 @@ const FAQS: [string, string][] = [
   ["Do I need any experience to start?", "No. We start with a skill check and build your plan from where you are today, whether that's your first line of code or your fifth year as a developer."],
   ["What's the difference between 1:1 and group classes?", "1:1 mentorship is fully personal: your pace, your topics, often your own projects. Group classes follow a structured syllabus with a small batch, which suits learners who like routine and peers."],
   ["Who are the mentors?", "Senior developers who build production software every day, not full-time trainers. You learn the way real teams work."],
-  ["Can I attend online?", "Yes. Every format is available online over Zoom, as well as in person at our Hyderabad office."],
+  ["Can I attend online?", "Yes. Every format is available online over Zoom, as well as in person in Markapur."],
   ["What happens in the free demo?", "A real session with a mentor. You try the teaching style, ask questions and get an honest recommendation on which format suits you. No payment and no pressure."],
 ];
 
@@ -97,7 +97,7 @@ export function MentoringPage() {
     <PageLayout theme="mentor" {...HERO_MEDIA.mentoring}
       badge="Mentoring & classes"
       title="Learn from developers who build every day."
-      subtitle="1:1 mentorship, small group classes and software coaching from senior developers in Hyderabad, online or in person."
+      subtitle="1:1 mentorship, small group classes and software coaching from senior developers in Markapur, online or in person."
       eyebrow="Mentoring"
     >
       {/* Stats */}

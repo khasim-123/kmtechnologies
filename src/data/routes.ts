@@ -29,43 +29,43 @@ export interface RouteInfo {
 }
 
 const DEFAULT_DESC =
-  "KM Technologies builds web apps and Android & iOS apps in Hyderabad, and helps students with final year projects, 1:1 mentorship, group classes and software coaching.";
+  "KM Technologies builds web apps and Android & iOS apps from Markapur, Andhra Pradesh, and helps students with final year projects, 1:1 mentorship, group classes and software coaching.";
 
 export const ROUTES: Record<Page, RouteInfo> = {
   "home": {
     path: "/", sitemap: true, priority: 1.0,
-    title: "KM Technologies | App Development, Final Year Projects & Mentoring in Hyderabad",
+    title: "KM Technologies | App Development, Final Year Projects & Mentoring in Markapur",
     description: DEFAULT_DESC,
   },
   "page-services": {
     path: "/app-development", sitemap: true, priority: 0.9,
-    title: "App Development Company in Hyderabad | Web, Android & iOS Apps | KM Technologies",
-    description: "KM Technologies designs and builds web applications and Android & iOS apps for businesses in Hyderabad, tested before launch and published to the Play Store and App Store.",
+    title: "App Development Company in Markapur, Andhra Pradesh | Web, Android & iOS Apps | KM Technologies",
+    description: "KM Technologies designs and builds web applications and Android & iOS apps for businesses across India from Markapur, tested before launch and published to the Play Store and App Store.",
   },
   "page-projects": {
     path: "/final-year-projects", sitemap: true, priority: 0.9,
-    title: "Final Year Projects in Hyderabad | B.Tech, M.Tech, MCA, BCA | KM Technologies",
-    description: "Final year project support for B.Tech, M.Tech, MCA and BCA students in Hyderabad: from idea to working project, with report, PPT and mock viva guidance.",
+    title: "Final Year Projects in Markapur & Online | B.Tech, M.Tech, MCA, BCA | KM Technologies",
+    description: "Final year project support for B.Tech, M.Tech, MCA and BCA students in Markapur and online across India: from idea to working project, with report, PPT and mock viva guidance.",
   },
   "page-mentoring": {
     path: "/mentoring", sitemap: true, priority: 0.8,
-    title: "1:1 Software Mentoring & Group Classes in Hyderabad | KM Technologies",
-    description: "Live 1:1 mentoring, group classes and software coaching with real code reviews from working developers at KM Technologies, Hyderabad.",
+    title: "1:1 Software Mentoring & Group Classes in Markapur & Online | KM Technologies",
+    description: "Live 1:1 mentoring, group classes and software coaching with real code reviews from working developers at KM Technologies, Markapur.",
   },
   "page-training": {
     path: "/courses", sitemap: true, priority: 0.8,
-    title: "Software Development Courses in Hyderabad | KM Technologies",
-    description: "Project-based software development courses in small batches, with career coaching, from KM Technologies in Hyderabad.",
+    title: "Software Development Courses in Markapur & Online | KM Technologies",
+    description: "Project-based software development courses in small batches, with career coaching, from KM Technologies in Markapur.",
   },
   "page-about": {
     path: "/about", sitemap: true, priority: 0.6,
-    title: "About KM Technologies | Software Company in Hyderabad",
-    description: "KM Technologies is a Hyderabad software company that builds apps for businesses and mentors students. Build · Mentor · Deliver.",
+    title: "About KM Technologies | Software Company in Markapur",
+    description: "KM Technologies is a software company in Markapur, Andhra Pradesh, that builds apps for businesses and mentors students. Build · Mentor · Deliver.",
   },
   "page-contact": {
     path: "/contact", sitemap: true, priority: 0.7,
     title: "Contact KM Technologies | Call or WhatsApp +91 78158 55787",
-    description: "Get a free consultation for your app or final year project. Call or WhatsApp KM Technologies, Hyderabad, on +91 78158 55787.",
+    description: "Get a free consultation for your app or final year project. Call or WhatsApp KM Technologies, Markapur, on +91 78158 55787.",
   },
   "page-pricing":    { path: "/pricing",        title: "Pricing | KM Technologies",       description: DEFAULT_DESC },
   "page-students":   { path: "/students",       title: "For Students | KM Technologies",  description: DEFAULT_DESC },

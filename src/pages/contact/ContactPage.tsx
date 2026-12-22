@@ -28,7 +28,7 @@ const FAQS: [string, string][] = [
   ["Is the first consultation really free?", "Yes. The first call is free, with no commitment. You get honest advice and a clear next step, even if you decide not to work with us."],
   ["I'm not sure exactly what I need. Can I still reach out?", "Absolutely. Most people start with a rough idea. We'll ask the right questions and help you shape it."],
   ["Will my idea stay confidential?", "Yes. Your details are never shared, and for app projects we're happy to sign an NDA before you share anything sensitive."],
-  ["Do you work with people outside Hyderabad?", "Yes. We're based in Hyderabad and work online with clients and students across India and beyond."],
+  ["Do you work with people outside Markapur?", "Yes. We're based in Markapur, Andhra Pradesh, and work online with clients and students across India and beyond."],
 ];
 
 export function ContactPage() {
@@ -104,7 +104,7 @@ export function ContactPage() {
               <div className="xct-pin" aria-hidden="true"><span/><i/><i/></div>
               <div className="xct-map-card">
                 <span className="xct-map-ico"><MapPin size={18}/></span>
-                <div><small>Based in</small><b>Hyderabad, Telangana</b></div>
+                <div><small>Based in</small><b>Markapur, Andhra Pradesh</b></div>
               </div>
               <ul className="xct-map-tags">
                 <li><Globe2 size={14}/>Clients across India</li>

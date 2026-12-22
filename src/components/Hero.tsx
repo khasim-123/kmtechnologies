@@ -62,7 +62,7 @@ export function Hero() {
       <canvas ref={canvasRef} aria-hidden="true" />
       <div className="hero-inner">
         <div className="hero-content fade-in">
-          <div className="hero-badge"><span className="pulse-dot" aria-hidden="true" />&nbsp;Hyderabad's trusted digital partner</div>
+          <div className="hero-badge"><span className="pulse-dot" aria-hidden="true" />&nbsp;Your trusted digital partner · Markapur</div>
           <h1 className="hero-h1">Launch fast. Train confident.<br />Grow with KM <em>Technologies.</em></h1>
           <div className="hero-typewriter" aria-live="polite" aria-atomic="true">
             We build <span className="typewriter-text">{text}</span><span className={`typewriter-cursor${isTyping ? "" : " blink"}`}>|</span>
@@ -91,7 +91,7 @@ export function Hero() {
               </div>
               <div>
                 <div className="hcb-name">KM Technologies</div>
-                <div className="hcb-sub">Full Stack Dev &amp; Training · Hyderabad</div>
+                <div className="hcb-sub">Full Stack Dev &amp; Training · Markapur</div>
                 <div className="hcb-badge">✓ Top Performer 2025</div>
               </div>
             </div>

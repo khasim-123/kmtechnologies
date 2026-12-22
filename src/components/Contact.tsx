@@ -103,7 +103,7 @@ export function Contact({ heading = true }: { heading?: boolean }) {
               <li><ShieldCheck size={14}/>Your details stay private</li>
               <li><Clock3 size={14}/>Clear quote, no hidden costs</li>
             </ul>
-            <div className="xcontact-loc"><MapPin size={14}/>Hyderabad, Telangana · working with clients everywhere</div>
+            <div className="xcontact-loc"><MapPin size={14}/>Markapur, Andhra Pradesh · working with clients everywhere</div>
           </aside>
 
           {/* Form */}

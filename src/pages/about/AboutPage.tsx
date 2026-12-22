@@ -44,7 +44,7 @@ export function AboutPage() {
     <PageLayout {...HERO_MEDIA.about}
       badge="About us"
       title="We build apps. We grow developers."
-      subtitle="KM Technologies is a team of senior developers, testers and mentors from Hyderabad. We ship real apps for businesses — and help students and professionals learn to do the same."
+      subtitle="KM Technologies is a team of senior developers, testers and mentors based in Markapur. We ship real apps for businesses — and help students and professionals learn to do the same."
       eyebrow="Our Story"
     >
       {/* Stats */}

@@ -49,7 +49,7 @@ export const HERO_MEDIA = {
   about: {
     image: teamPhoto, imagePosition: "45% 50%", imageAlt: "A team planning work at a whiteboard",
     floats: [
-      { icon: MapPin, title: "Based in Hyderabad", sub: "Working with clients anywhere" },
+      { icon: MapPin, title: "Based in Markapur", sub: "Working with clients anywhere" },
       { icon: Layers, title: "Build · Mentor · Deliver", sub: "One senior team" },
     ],
   },

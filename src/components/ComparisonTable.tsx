@@ -14,7 +14,7 @@ export function ComparisonTable() {
         <div className="sec-head fade-in" style={{ textAlign: "center" }}>
           <div className="sec-label" style={{ textAlign: "center" }}>Why KM Technologies</div>
           <h2 className="sec-title" style={{ maxWidth: 560, margin: "0 auto 14px" }}>How we compare to the alternatives</h2>
-          <p className="sec-sub" style={{ margin: "0 auto", textAlign: "center" }}>See exactly what you get with KM Technologies versus a typical Hyderabad training institute or a solo freelance trainer.</p>
+          <p className="sec-sub" style={{ margin: "0 auto", textAlign: "center" }}>See exactly what you get with KM Technologies versus a typical training institute or a solo freelance trainer.</p>
         </div>
         <div className="fade-in" style={{ overflowX: "auto" }}>
           <table className="compare-table">

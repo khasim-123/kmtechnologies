@@ -58,7 +58,7 @@ const DOMAINS: Domain[] = [
 ];
 
 const INCLUDED = [
-  { icon: Video, tone: "blue", title: "Weekly 1:1 sessions", text: "Live sessions with a senior developer, on Zoom or at our Hyderabad office." },
+  { icon: Video, tone: "blue", title: "Weekly 1:1 sessions", text: "Live sessions with a senior developer, on Zoom or in person in Markapur." },
   { icon: FileCode, tone: "violet", title: "Code you understand", text: "Every module explained. You can change it, run it and answer questions about it." },
   { icon: BookOpenCheck, tone: "cyan", title: "Report & documentation", text: "Abstract, SRS, diagrams and a full report formatted to your college template." },
   { icon: Presentation, tone: "blue", title: "Review-ready slides", text: "Presentation decks for the first, second and final reviews." },
@@ -77,7 +77,7 @@ const FAQS: [string, string][] = [
   ["Will I actually understand the project?", "Yes. That is the whole point. You build it with a mentor in weekly sessions, and before the viva we walk through every module and ask you mock questions until you can explain it yourself."],
   ["Can I bring my own project idea?", "Of course. Share your idea and we will check that it is achievable in your timeline, suggest improvements and help you plan the modules."],
   ["Which branches and degrees do you support?", "B.Tech (CSE, IT, ECE and related branches), M.Tech, MCA, BCA, B.Sc and M.Sc computer science, and diploma students."],
-  ["Are sessions online or offline?", "Both. Attend at our office in Hyderabad, or join online over Zoom from anywhere in India."],
+  ["Are sessions online or offline?", "Both. Attend in person in Markapur, or join online over Zoom from anywhere in India."],
   ["Can a team of students join together?", "Yes. Teams of two to four are common. Sessions are planned so every member understands and can present their part."],
   ["How soon should I start?", "Ideally at the start of your final year, but we also help students who are close to their review dates. Message us with your deadline and we will tell you honestly what is possible."],
 ];

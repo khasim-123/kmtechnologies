@@ -53,7 +53,7 @@ export function Footer() {
             <div className="xfooter-contact">
               <a href={`tel:${PHONE_TEL}`} data-magnetic><span className="xfooter-ico"><Phone size={15}/></span><span><small>Call</small>{PHONE_DISPLAY}</span></a>
               <a href={`mailto:${EMAIL}`} data-magnetic><span className="xfooter-ico"><Mail size={15}/></span><span><small>Email</small>{EMAIL}</span></a>
-              <div><span className="xfooter-ico"><MapPin size={15}/></span><span><small>Based in</small>Hyderabad, Telangana</span></div>
+              <div><span className="xfooter-ico"><MapPin size={15}/></span><span><small>Based in</small>Markapur, Andhra Pradesh</span></div>
             </div>
           </div>
 
@@ -76,7 +76,7 @@ export function Footer() {
         </div>
 
         <div className="xfooter-bottom">
-          <span>© {new Date().getFullYear()} KM Technologies. Made with care in Hyderabad.</span>
+          <span>© {new Date().getFullYear()} KM Technologies. Made with care in Markapur.</span>
           <div>
             <span>Privacy Policy</span><span>Terms of Service</span>
             <a href="https://www.linkedin.com/in/khasim-meeravali-dudekula" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13}/></a>
