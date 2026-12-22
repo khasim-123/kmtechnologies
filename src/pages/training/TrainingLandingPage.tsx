@@ -7,15 +7,14 @@ import { COURSES as ALL_COURSES } from "../../student/data/courses";
 import { useBooking } from "../../components/BookingModal";
 import { useNavigation } from "../../context/Navigation";
 import { SplitWords } from "../../components/fx/SplitWords";
-import { CountUp } from "../../components/fx/CountUp";
 import { ImageBanner } from "../../components/fx/ImageBanner";
 import learnPhoto from "../../assets/photos/mentor-guiding-students.webp";
 
 const OUTCOMES = [
-  { icon: <TrendingUp size={20}/>, value: 500, suffix: "+", label: "Students placed", tone: "blue" },
-  { icon: <Trophy size={20}/>, text: "₹3–8 LPA", label: "Avg. starting salary", tone: "violet" },
-  { icon: <Clock size={20}/>, text: "2–3 mo", label: "Avg. time to first job", tone: "cyan" },
-  { icon: <Award size={20}/>, text: "4.9★", label: "Student rating", tone: "blue" },
+  { icon: <TrendingUp size={20}/>, text: "Project-based", label: "A real app in every course", tone: "blue" },
+  { icon: <Trophy size={20}/>, text: "Small", label: "Batches", tone: "violet" },
+  { icon: <Clock size={20}/>, text: "Live", label: "Online classes", tone: "cyan" },
+  { icon: <Award size={20}/>, text: "Certificate", label: "On completion", tone: "blue" },
 ];
 
 // Software-development courses only (the shared catalogue also holds non-software subjects).
@@ -39,7 +38,7 @@ const JOURNEY = [
 ];
 
 const WHYS = [
-  { icon: <Users size={18}/>, title: "Mentors with 10+ years of real experience", desc: "Working developers — not retired professors. You learn what's actually used in production." },
+  { icon: <Users size={18}/>, title: "Mentors who are working developers", desc: "Working developers — not retired professors. You learn what's actually used in production." },
   { icon: <BookOpen size={18}/>, title: "Project-based curriculum", desc: "Every course ends with a real application you built from scratch, not just theory exercises." },
   { icon: <Award size={18}/>, title: "Certificate on official letterhead", desc: "Issued by KM Technologies with your name, technology and duration." },
   { icon: <Briefcase size={18}/>, title: "Placement mentorship until you're hired", desc: "Resume reviews, mock interviews and company-specific prep. We stay with you until you land the job." },
@@ -83,7 +82,7 @@ export function TrainingLandingPage() {
           <div key={s.label} className={`xab-stat xtone-${s.tone}`} data-reveal="up" data-spot>
             <div className="xcard-spot" aria-hidden="true"/>
             <span className="xab-stat-ico">{s.icon}</span>
-            <b>{typeof s.value === "number" ? <CountUp value={s.value} suffix={s.suffix}/> : s.text}</b>
+            <b>{s.text}</b>
             <span>{s.label}</span>
           </div>
         ))}

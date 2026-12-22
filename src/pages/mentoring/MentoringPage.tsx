@@ -14,10 +14,10 @@ import { ImageBanner } from "../../components/fx/ImageBanner";
 import learnPhoto from "../../assets/photos/developers-coding.webp";
 
 const STATS = [
-  { icon: <Award size={20}/>, value: 500, suffix: "+", label: "Learners mentored", tone: "blue" },
-  { icon: <Clock size={20}/>, value: 10, suffix: "+", label: "Years building software", tone: "violet" },
+  { icon: <Award size={20}/>, text: "1:1", label: "Personal learning plan", tone: "blue" },
+  { icon: <Clock size={20}/>, text: "Live", label: "Taught by working developers", tone: "violet" },
   { icon: <Users size={20}/>, value: 3, suffix: "", label: "Ways to learn", tone: "cyan" },
-  { icon: <Star size={20}/>, text: "4.9★", label: "Average student rating", tone: "blue" },
+  { icon: <Star size={20}/>, text: "Free", label: "First demo session", tone: "blue" },
 ];
 
 type Format = {

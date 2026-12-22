@@ -17,10 +17,10 @@ import projectVisual from "../../assets/photos/student-coding-laptop.webp";
 const WA_LINK = `https://wa.me/${WA_NUMBER}?text=Hi, I need help with my final year project`;
 
 const STATS = [
-  { icon: <GraduationCap size={20}/>, value: 500, suffix: "+", label: "Students guided", tone: "blue" },
+  { icon: <GraduationCap size={20}/>, text: "Report + PPT", label: "Included with every project", tone: "blue" },
   { icon: <Layers size={20}/>, value: 7, suffix: "", label: "Technology stacks", tone: "violet" },
   { icon: <Clock size={20}/>, value: 5, suffix: "", label: "Clear stages, idea to viva", tone: "cyan" },
-  { icon: <Star size={20}/>, text: "4.9★", label: "Average student rating", tone: "blue" },
+  { icon: <Star size={20}/>, text: "Mock viva", label: "Practice before the real one", tone: "blue" },
 ];
 
 const DEGREES = ["B.Tech", "M.Tech", "MCA", "BCA", "B.Sc / M.Sc", "Diploma"];

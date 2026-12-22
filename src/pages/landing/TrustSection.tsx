@@ -1,11 +1,10 @@
 import { SplitWords } from "../../components/fx/SplitWords";
-import { CountUp } from "../../components/fx/CountUp";
 
 const STATS = [
-  { value:500, suffix:"+", label:"Students Placed", sub:"Across top IT companies" },
-  { value:10, suffix:"+", label:"Years Experience", sub:"Senior developers & mentors" },
-  { value:7, label:"Live Client Apps", sub:"Web & mobile, in production" },
-  { text:"4.9★", label:"Student Rating", sub:"From 200+ verified reviews" },
+  { text:"Free", label:"First consultation", sub:"Talk through your idea, no obligation" },
+  { text:"Written", label:"Quote before payment", sub:"Features, timeline and price agreed upfront" },
+  { text:"Yours", label:"Code & data", sub:"You own everything we build for you" },
+  { text:"Web + Mobile", label:"One partner", sub:"Web apps, Android and iOS" },
 ];
 export function TrustSection() {
   return (
@@ -13,15 +12,15 @@ export function TrustSection() {
       <div className="xsec-aurora xsec-aurora-alt" aria-hidden="true"/>
       <div className="xwrap">
         <header className="xhead xhead-center">
-          <span className="xeyebrow" data-reveal>Results that speak</span>
-          <SplitWords id="trust-title" className="xtitle" parts={["Results that", { text: "speak for themselves.", className: "xgrad-text" }]}/>
+          <span className="xeyebrow" data-reveal>Our promise</span>
+          <SplitWords id="trust-title" className="xtitle" parts={["What you can", { text: "count on.", className: "xgrad-text" }]}/>
         </header>
 
         <div className="xstats" data-stagger>
           {STATS.map(s => (
             <div key={s.label} className="xstat" data-spot data-reveal="up">
               <div className="xcard-spot" aria-hidden="true"/>
-              <div className="xstat-num">{typeof s.value === "number" ? <CountUp value={s.value} suffix={s.suffix}/> : s.text}</div>
+              <div className="xstat-num">{s.text}</div>
               <div className="xstat-label">{s.label}</div>
               <div className="xstat-sub">{s.sub}</div>
             </div>

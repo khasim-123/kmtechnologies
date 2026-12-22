@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, ChevronLeft, ChevronRight, Smartphone, GraduationCap, UserRound, CheckCircle2, Star, Video, ShieldCheck, FileText, Mic, Phone,
+  ArrowRight, ChevronLeft, ChevronRight, Smartphone, GraduationCap, UserRound, CheckCircle2, Video, ShieldCheck, FileText, Mic, Phone,
 } from "lucide-react";
 import { useNavigation, type Page } from "../../context/Navigation";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
@@ -28,12 +28,12 @@ const SLIDES: Slide[] = [
     lines: ["A final year project", "you can truly defend."], accent: "truly defend.",
     sub: "Real, working projects built with a senior mentor, with report, PPT and mock viva included, so you understand every line.",
     primary: { label: "See Project Support", page: "page-projects" }, wa: "Hi, I need help with my final year project",
-    proof: [["500+", "students guided"], ["7", "tech stacks"], ["Mock viva", "prep included"]] },
+    proof: [["Report + PPT", "included"], ["7", "tech stacks"], ["Mock viva", "prep included"]] },
   { id: "mentor", icon: UserRound, tab: "Mentoring & Classes", audience: "For learners & professionals",
     lines: ["Learn from developers", "who build every day."], accent: "build every day.",
     sub: "1:1 mentorship, small group classes and career coaching, taught live by engineers who ship production software.",
     primary: { label: "Explore Mentoring", page: "page-mentoring" }, wa: "Hi, I'm interested in mentoring and classes",
-    proof: [["1:1", "personal plan"], ["4.9★", "student rating"], ["Free", "first demo"]] },
+    proof: [["1:1", "personal plan"], ["Live", "sessions"], ["Free", "first demo"]] },
 ];
 
 const DURATION = 7000;
@@ -161,7 +161,7 @@ export function HeroSlider() {
                   <div className="xhs-stage xhs-stage-mentor">
                     <figure className="xhs-frame xhs-frame-photo"><div className="xhs-img"><img src={learnPhoto} alt="" loading="lazy"/></div></figure>
                     <span className="xhs-float xhs-float-live"><span className="xhs-live"><i/>Live</span><span><b>1:1 session</b><small>React · code review</small></span><Video size={15}/></span>
-                    <span className="xhs-float xhs-float-rating"><span className="xhs-stars">{[0, 1, 2, 3, 4].map(k => <Star key={k} size={12}/>)}</span><span><b>4.9 / 5</b><small>from 200+ students</small></span></span>
+                    <span className="xhs-float xhs-float-rating"><span><b>Free demo</b><small>first session on us</small></span></span>
                   </div>
                 )}
               </div>

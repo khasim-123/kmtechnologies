@@ -3,16 +3,15 @@ import { PageLayout } from "../PageLayout";
 import { HERO_MEDIA } from "../heroMedia";
 import { useBooking } from "../../components/BookingModal";
 import { SplitWords } from "../../components/fx/SplitWords";
-import { CountUp } from "../../components/fx/CountUp";
 import { WhatsAppIcon } from "../../components/WhatsAppIcon";
 import { WA_NUMBER } from "../../data";
 import aboutVisual from "../../assets/photos/developers-office.webp";
 
 const STATS = [
-  { icon: <Clock size={20}/>, value: 10, suffix: "+", label: "Years of experience", tone: "blue" },
-  { icon: <Users size={20}/>, value: 15, suffix: "+", label: "Developers & testers", tone: "violet" },
-  { icon: <Award size={20}/>, value: 500, suffix: "+", label: "Students trained & placed", tone: "cyan" },
-  { icon: <Star size={20}/>, text: "4.9★", label: "Average student rating", tone: "blue" },
+  { icon: <Clock size={20}/>, text: "Free", label: "First consultation", tone: "blue" },
+  { icon: <Users size={20}/>, text: "Written", label: "Quote before payment", tone: "violet" },
+  { icon: <Award size={20}/>, text: "Yours", label: "Code & data", tone: "cyan" },
+  { icon: <Star size={20}/>, text: "Online", label: "Clients across India", tone: "blue" },
 ];
 
 const WHAT_WE_DO = [
@@ -27,7 +26,7 @@ const VALUES = [
   { icon: <Heart size={20}/>, tone: "violet", title: "Long-term relationships", desc: "Our best clients and students come back. We measure success by yours, not just by deliveries." },
   { icon: <Lightbulb size={20}/>, tone: "blue", title: "Practical knowledge", desc: "We teach what we use. Every class is led by developers who are actively building real systems." },
   { icon: <Zap size={20}/>, tone: "cyan", title: "Speed with craft", desc: "Fast delivery doesn't mean cutting corners. Modern tooling lets us move fast and stay clean." },
-  { icon: <Users size={20}/>, tone: "violet", title: "Invest in people", desc: "500+ students placed is not just a statistic — it's families who got better jobs because we taught well." },
+  { icon: <Users size={20}/>, tone: "violet", title: "Invest in people", desc: "We measure our teaching by what students can build and explain on their own, not by how many we enrol." },
 ];
 
 const ACHIEVEMENTS = [
@@ -53,7 +52,7 @@ export function AboutPage() {
           <div key={s.label} className={`xab-stat xtone-${s.tone}`} data-reveal="up" data-spot>
             <div className="xcard-spot" aria-hidden="true"/>
             <span className="xab-stat-ico">{s.icon}</span>
-            <b>{typeof s.value === "number" ? <CountUp value={s.value} suffix={s.suffix}/> : s.text}</b>
+            <b>{s.text}</b>
             <span>{s.label}</span>
           </div>
         ))}

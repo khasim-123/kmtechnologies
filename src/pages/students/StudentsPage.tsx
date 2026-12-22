@@ -12,19 +12,11 @@ const ROADMAPS = [
   { icon:"☕", color:"#059669", title:"Java Full Stack", time:"3 months", salary:"₹4–8 LPA", steps:["Core Java + OOP","Spring Boot API","Hibernate + MySQL","Angular Frontend","Microservices Basics","Enterprise Project"] },
 ];
 
-const PLACEMENTS = [
-  { name:"Priya S.",    role:"SDE 1 · Infosys",       course:".NET Full Stack",  salary:"₹4.5 LPA", month:"Aug 2025" },
-  { name:"Rahul M.",    role:"Python Dev · TCS",       course:"Python Full Stack", salary:"₹3.8 LPA", month:"Sep 2025" },
-  { name:"Ananya K.",   role:"Java Dev · Wipro",       course:"Java Full Stack",  salary:"₹4.2 LPA", month:"Oct 2025" },
-  { name:"Vikram R.",   role:"DevOps Eng. · HCL",      course:"DevOps & CI/CD",   salary:"₹5.5 LPA", month:"Nov 2025" },
-  { name:"Deepa T.",    role:"Full Stack · Startup",    course:".NET Full Stack",  salary:"₹5.0 LPA", month:"Dec 2025" },
-  { name:"Sanjay N.",   role:"Software Eng. · Cognizant",course:"Python Full Stack",salary:"₹3.6 LPA",month:"Jan 2026" },
-];
 
 const FAQS = [
-  ["Who are the trainers?","Senior developers with 10+ years of enterprise experience. They actively build production systems — not retired instructors."],
+  ["Who are the trainers?","Working developers who build production systems, not retired instructors."],
   ["Is the certificate valid?","Yes. Issued on official KM Technologies letterhead with your name, technology and duration. Recognised by IT companies."],
-  ["How long to get a job after training?","Average is 2–3 months. We provide placement support until you land your first job — unlimited mock interviews and resume reviews."],
+  ["How long to get a job after training?","It depends on your effort and the job market, so we don't promise a timeline. We help with mock interviews and resume reviews while you apply."],
   ["Is there EMI available?","Yes — from ₹2,500/month at 0% interest. Discuss your preferred plan after attending the free demo class."],
   ["Can I attend online?","Yes. We offer weekday, weekend and online batch options via Zoom with flexible timings."],
   ["What is the free demo class?","A live, full-length class — no recording, no sales pitch. You attend, judge the teaching quality, then decide. 100% free."],
@@ -44,10 +36,10 @@ export function StudentsPage() {
       {/* Outcomes bar */}
       <div className="sp2-outcomes">
         {[
-          [<TrendingUp size={18}/>, "500+",      "#4F46E5", "Students Placed"],
-          [<Award size={18}/>,      "₹3–8 LPA",  "#059669", "Avg. Starting Salary"],
-          [<Clock size={18}/>,      "2–3 Months","#F97316",  "Avg. Time to Hire"],
-          [<Star size={18}/>,       "4.9 ★",     "#EF4444", "Student Rating"],
+          [<TrendingUp size={18}/>, "Project-based", "#4F46E5", "A real app in every course"],
+          [<Award size={18}/>,      "Certificate",   "#059669", "On completion"],
+          [<Clock size={18}/>,      "Live",          "#F97316", "Online classes"],
+          [<Star size={18}/>,       "Free",          "#EF4444", "First demo class"],
         ].map(([icon, num, color, label]) => (
           <div key={String(label)} className="sp2-outcome">
             <div className="sp2-outcome-icon" style={{ background:`${color}15`, color:String(color) }}>{icon as React.ReactNode}</div>
@@ -130,24 +122,6 @@ export function StudentsPage() {
               </div>
             );
           })}
-        </div>
-      </div>
-
-      {/* Placement results */}
-      <div className="sp2-section sp2-placements-section">
-        <h2 className="sp2-section-title">Recent Placements</h2>
-        <div className="sp2-placements-grid">
-          {PLACEMENTS.map(p => (
-            <div key={p.name} className="sp2-placement-card">
-              <div className="sp2-pc-avatar">{p.name.charAt(0)}</div>
-              <div>
-                <div className="sp2-pc-name">{p.name}</div>
-                <div className="sp2-pc-role">{p.role}</div>
-                <div className="sp2-pc-course">{p.course}</div>
-              </div>
-              <div className="sp2-pc-salary">{p.salary}</div>
-            </div>
-          ))}
         </div>
       </div>
 
